@@ -232,7 +232,7 @@ if (quizEl) {
     f.lastElementChild.classList.toggle('quiz__back', Boolean(back));
     return f;
   };
-  const render = () => {
+  const render = (focus = true) => {
     const cat = CHECKER.find((c) => c.id === state.cat);
     const total = cat ? 1 + Math.max(cat.questions.length, 1) : null;
     const step = state.answers.length + (cat ? 2 : 1);
@@ -251,13 +251,13 @@ if (quizEl) {
       node = fieldset(q.q, q.a.map(([text], i) => button(text, { answer: String(i) })), true);
     }
     stage.replaceChildren(node);
-    (node.querySelector('button, textarea') || node).focus();
+    if (focus) (node.querySelector('button, textarea') || node).focus();
   };
-  const reset = () => {
+  const reset = (focus = true) => {
     state = { cat: null, answers: [] };
     result.hidden = true;
     stepLabel.hidden = false;
-    render();
+    render(focus);
   };
   const finish = (text = '') => {
     const cat = CHECKER.find((c) => c.id === state.cat);
@@ -308,10 +308,8 @@ if (quizEl) {
     if (cat.id !== 'other' && state.answers.length === cat.questions.length) finish();
     else render();
   });
-  $('#quiz-restart').addEventListener('click', reset);
-  reset();
-  // render() moves focus; on page load that would scroll to the checker, so drop it
-  document.activeElement?.blur();
+  $('#quiz-restart').addEventListener('click', () => reset());
+  reset(false); // focus on page load would scroll everyone down to the checker
 }
 
 // ---------- MOT: the first day to renew without losing time (motRenewal is in logic.js) ----------

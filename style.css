@@ -442,7 +442,7 @@ img { max-width: 100%; }
 .table-wrap tbody tr:hover { background: var(--yellow-soft); }
 .table-wrap thead th { font: 700 0.875rem/1.2 var(--cond); letter-spacing: 0.08em; text-transform: uppercase; background: var(--bg-2); color: var(--ink-2); }
 .table-wrap tbody th { font-weight: 600; }
-.table-wrap td:nth-child(3) { font-weight: 700; font-variant-numeric: tabular-nums; }
+.table-wrap td:nth-child(2) { font-weight: 700; font-variant-numeric: tabular-nums; }
 .table-hint { display: none; font-size: 0.875rem; color: var(--ink-2); }
 
 /* Promises */

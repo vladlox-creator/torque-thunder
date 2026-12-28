@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prices · Torque &amp; Thunder</title>
+  <meta name="description" content="Servicing and repair prices by car size, with a fixed quote by text before we start. You pay the price we quote, never a cent more.">
+  <link rel="canonical" href="https://vladlox-creator.github.io/torque-thunder/prices">
+  <!-- Link previews in chats and social apps -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Torque &amp; Thunder Garage">
+  <meta property="og:title" content="Prices · Torque &amp; Thunder">
+  <meta property="og:description" content="Servicing and repair prices by car size, with a fixed quote by text before we start. You pay the price we quote, never a cent more.">
+  <meta property="og:image" content="https://vladlox-creator.github.io/torque-thunder/img/tyre-stack.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#17181a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317181a'/%3E%3Cpath d='M18 4 9 18h6l-2 10 10-15h-6z' fill='%23ffc21a'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="logic.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="prices.js" defer></script>
+</head>
+<body data-page="prices">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Live opening status, phone and address -->
+  <!-- Portfolio demo notice: the garage, its numbers and reviews are made up -->
+  <p class="demo-bar">Demo project. The garage is fictional.</p>
+
+  <div class="topbar">
+    <div class="wrap">
+      <p class="topbar__status"><span class="status-dot" data-open-dot aria-hidden="true"></span><span data-open-text>Open today 08:00–19:00</span></p>
+      <p class="topbar__contact">
+        <a href="tel:+441632960229">01632 960229</a>
+        <span class="topbar__addr">Unit 7, Foundry Lane, Millbrook</span>
+      </p>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Torque &amp; Thunder, home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M18 4 9 18h6l-2 10 10-15h-6z"/></svg>
+        <span>Torque <b>&amp;</b> Thunder</span>
+      </a>
+      <nav class="nav__right" aria-label="Primary">
+        <ul class="nav__links" id="nav-links">
+          <li><a href="./">Home</a></li>
+          <li><a href="services">Services</a></li>
+          <li><a href="prices" aria-current="page">Prices</a></li>
+          <li><a href="workshop">Live workshop</a></li>
+          <li><a class="nav__cta" href="book">Book a slot</a></li>
+        </ul>
+        <a class="nav__book" href="book">Book</a>
+        <button class="icon-btn nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head" aria-labelledby="page-title">
+      <div class="wrap">
+        <p class="crumbs"><a href="./">Home</a><span aria-hidden="true">/</span><span>Prices</span></p>
+        <h1 class="title" id="page-title">The price we quote <span>is the price you pay.</span></h1>
+        <p class="lead">Servicing prices include parts, labour and tax. Repairs get a fixed quote by text after the free check, before any work starts.</p>
+      </div>
+    </section>
+
+    <!-- Service packages -->
+    <section class="section" aria-labelledby="plans-title">
+      <div class="wrap stack">
+        <div class="head head--row">
+          <div class="head">
+            <p class="eyebrow">Servicing</p>
+            <h2 class="title" id="plans-title">Pick your <span>car size.</span></h2>
+            <p class="lead">This is just to compare. When you book, we work out the size from your make and model.</p>
+          </div>
+          <div class="sizes" role="radiogroup" aria-label="Car size">
+            <button type="button" role="radio" aria-checked="true" data-size="small">Small car</button>
+            <button type="button" role="radio" aria-checked="false" data-size="family" tabindex="-1">Family car</button>
+            <button type="button" role="radio" aria-checked="false" data-size="large" tabindex="-1">SUV or van</button>
+          </div>
+        </div>
+        <div class="plans">
+          <article class="plan">
+            <h3>Basic service</h3>
+            <p class="plan__desc">Every 6 months or 6,000 miles.</p>
+            <p class="plan__price"><span data-base="149">£149</span></p>
+            <ul class="plan__list">
+              <li>Engine oil and oil filter</li>
+              <li>30-point safety check</li>
+              <li>Fluid top-ups</li>
+              <li>Tyre pressures set</li>
+            </ul>
+            <a class="btn btn--line" href="book?service=basic">Book basic</a>
+          </article>
+          <article class="plan plan--featured">
+            <p class="plan__badge">Most booked</p>
+            <h3>Full service</h3>
+            <p class="plan__desc">Once a year or 12,000 miles.</p>
+            <p class="plan__price"><span data-base="249">£249</span></p>
+            <ul class="plan__list">
+              <li>Everything in Basic</li>
+              <li>Air and cabin filters</li>
+              <li>Brakes checked and cleaned</li>
+              <li>Battery and charging test</li>
+              <li>62-point check with photos</li>
+            </ul>
+            <a class="btn btn--yellow" href="book?service=full">Book full</a>
+          </article>
+          <article class="plan">
+            <h3>Major service</h3>
+            <p class="plan__desc">Every 2 years or 24,000 miles.</p>
+            <p class="plan__price"><span data-base="399">£399</span></p>
+            <ul class="plan__list">
+              <li>Everything in Full</li>
+              <li>Spark plugs or fuel filter</li>
+              <li>Brake fluid change</li>
+              <li>Coolant check and top-up</li>
+              <li>90-point check with photos</li>
+            </ul>
+            <a class="btn btn--line" href="book?service=major">Book major</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Common jobs -->
+    <section class="section section--tint" aria-labelledby="jobs-title">
+      <div class="wrap stack">
+        <div class="head">
+          <p class="eyebrow">Repairs</p>
+          <h2 class="title" id="jobs-title">Common jobs, <span>from prices.</span></h2>
+          <p class="lead">The final figure depends on your car and the parts you choose. You always see it in writing before we start.</p>
+        </div>
+        <div class="stack" style="gap: 10px">
+          <div class="table-wrap" id="jobs-table" tabindex="0" role="region" aria-label="Common job prices">
+            <table>
+              <thead>
+                <tr><th scope="col">Job</th><th scope="col">Typical time</th><th scope="col">Price from</th><th scope="col">Warranty</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Front brake pads</th><td>1 hour</td><td data-base="120">£120</td><td>12 months</td></tr>
+                <tr><th scope="row">Pads and discs, one axle</th><td>1.5 hours</td><td data-base="240">£240</td><td>12 months</td></tr>
+                <tr><th scope="row">Tyre fitted and balanced</th><td>20 minutes</td><td data-base="65">£65</td><td>Manufacturer</td></tr>
+                <tr><th scope="row">Four-wheel alignment</th><td>45 minutes</td><td data-base="79">£79</td><td>3 months</td></tr>
+                <tr><th scope="row">Battery fitted</th><td>30 minutes</td><td data-base="135">£135</td><td>3 years</td></tr>
+                <tr><th scope="row">Clutch replacement</th><td>1 day</td><td data-base="690">£690</td><td>12 months</td></tr>
+                <tr><th scope="row">Air-con regas</th><td>45 minutes</td><td data-base="89">£89</td><td>6 months</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-hint" aria-hidden="true">Swipe the table to see more →</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promises -->
+    <!-- Estimator: uses only the prices printed above -->
+    <section class="section" id="estimate" aria-labelledby="estimate-title">
+      <div class="wrap estimator">
+        <div class="head">
+          <p class="eyebrow">Price estimator</p>
+          <h2 class="title" id="estimate-title">What will it <span>roughly cost?</span></h2>
+          <p class="lead">Pick your car and the job. You get the starting price from this page, what it covers, and what can change it. The final price is always a fixed quote after the free check.</p>
+        </div>
+        <form class="estimator__form" id="estimator" novalidate>
+          <fieldset class="field">
+            <legend>Your car</legend>
+            <div class="sizes" role="radiogroup" aria-label="Car size">
+              <label><input type="radio" name="est-size" value="small" checked> Small car</label>
+              <label><input type="radio" name="est-size" value="family"> Family car</label>
+              <label><input type="radio" name="est-size" value="large"> SUV or van</label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="est-job">Job</label>
+            <select id="est-job" name="job"></select>
+          </div>
+          <div class="field" id="est-qty-field" hidden>
+            <label for="est-qty" id="est-qty-label">How many?</label>
+            <select id="est-qty" name="qty"></select>
+          </div>
+          <output class="estimator__result" id="est-result" for="est-job est-qty" aria-live="polite">
+            <span class="estimator__price" id="est-price"></span>
+            <span class="estimator__meta" id="est-meta"></span>
+            <span class="estimator__list"><strong>Covers</strong><span id="est-covers"></span></span>
+            <span class="estimator__list"><strong>Can change the price</strong><span id="est-factors"></span></span>
+            <span class="estimator__note">An estimate from our published prices, not a quote. You get a fixed price by text before any work starts.</span>
+            <a class="btn btn--yellow" id="est-book" href="book">Book this</a>
+          </output>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="promises-title">
+      <div class="wrap stack">
+        <div class="head">
+          <p class="eyebrow">Our promises</p>
+          <h2 class="title" id="promises-title">Nothing <span>on the bill</span> you didn't approve.</h2>
+        </div>
+        <ul class="promises">
+          <li><span class="promise__icon" aria-hidden="true"><svg class="icon"><use href="icons.svg#i-chat"/></svg></span><strong>No work without your OK</strong><p>We text a fixed quote and wait for your YES. Nothing extra appears on the bill.</p></li>
+          <li><span class="promise__icon" aria-hidden="true"><svg class="icon"><use href="icons.svg#i-box"/></svg></span><strong>Old parts back</strong><p>Every part we take off goes in a box on your passenger seat.</p></li>
+          <li><span class="promise__icon" aria-hidden="true"><svg class="icon"><use href="icons.svg#i-shield"/></svg></span><strong>12-month warranty</strong><p>On parts and labour, at any of our partner garages across the country.</p></li>
+          <li><span class="promise__icon" aria-hidden="true"><svg class="icon"><use href="icons.svg#i-car"/></svg></span><strong>Free courtesy car</strong><p>Four small cars for jobs that take more than a day. Ask when you book.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Paying FAQ -->
+    <section class="section" aria-labelledby="pay-title">
+      <div class="wrap stack">
+        <div class="head">
+          <p class="eyebrow">Paying</p>
+          <h2 class="title" id="pay-title">Money <span>questions.</span></h2>
+        </div>
+        <div class="faq__list">
+          <details>
+            <summary>How do I pay?</summary>
+            <p>Card, cash or bank transfer when you collect. For jobs over £500 you can split the cost over three months with no interest.</p>
+          </details>
+          <details>
+            <summary>What if the quote changes?</summary>
+            <p>It doesn't, unless we find something new. Then we stop, text you photos and a separate price, and only carry on if you say yes.</p>
+          </details>
+          <details>
+            <summary>What if the problem comes back?</summary>
+            <p>Bring it back. If it's the same fault within 12 months, we fix it again for free.</p>
+          </details>
+          <details>
+            <summary>Will servicing here affect my manufacturer warranty?</summary>
+            <p>No. We use parts that meet the manufacturer's spec and stamp your service book, so your warranty stays valid.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <a class="brand" href="./">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M18 4 9 18h6l-2 10 10-15h-6z"/></svg>
+          <span>Torque <b>&amp;</b> Thunder</span>
+        </a>
+        <p class="footer__tag">Honest car repairs on Foundry Lane since 2004.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Find us</h3>
+        <address>
+          Unit 7, Foundry Lane<br>
+          Millbrook<br>
+          <a href="tel:+441632960229">01632 960229</a><br>
+          hello@torqueandthunder.example
+        </address>
+      </div>
+      <div class="footer__col">
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="services">Services</a></li>
+          <li><a href="prices">Prices</a></li>
+          <li><a href="workshop">Live workshop</a></li>
+          <li><a href="book">Book a slot</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__note">
+      <div class="wrap">
+        <p>Torque &amp; Thunder Garage is a made-up business. This site is a demo project.</p>
+        <a class="code-link" href="https://github.com/vladlox-creator/torque-thunder">See the code</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

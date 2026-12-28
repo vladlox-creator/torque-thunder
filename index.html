@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Torque &amp; Thunder Garage</title>
+  <meta name="description" content="Family-run car repair garage. Free check, a fixed quote by text before we touch anything, and a 12-month warranty on every job.">
+  <link rel="canonical" href="https://vladlox-creator.github.io/torque-thunder/">
+  <!-- Link previews in chats and social apps -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Torque &amp; Thunder Garage">
+  <meta property="og:title" content="Torque &amp; Thunder Garage">
+  <meta property="og:description" content="Family-run car repair garage. Free check, a fixed quote by text before we touch anything, and a 12-month warranty on every job.">
+  <meta property="og:image" content="https://vladlox-creator.github.io/torque-thunder/img/mechanic.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#17181a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317181a'/%3E%3Cpath d='M18 4 9 18h6l-2 10 10-15h-6z' fill='%23ffc21a'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="logic.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Live opening status, phone and address -->
+  <!-- Portfolio demo notice: the garage, its numbers and reviews are made up -->
+  <p class="demo-bar">Demo project. The garage is fictional.</p>
+
+  <div class="topbar">
+    <div class="wrap">
+      <p class="topbar__status"><span class="status-dot" data-open-dot aria-hidden="true"></span><span data-open-text>Open today 08:00–19:00</span></p>
+      <p class="topbar__contact">
+        <a href="tel:+441632960229">01632 960229</a>
+        <span class="topbar__addr">Unit 7, Foundry Lane, Millbrook</span>
+      </p>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Torque &amp; Thunder, home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M18 4 9 18h6l-2 10 10-15h-6z"/></svg>
+        <span>Torque <b>&amp;</b> Thunder</span>
+      </a>
+      <nav class="nav__right" aria-label="Primary">
+        <ul class="nav__links" id="nav-links">
+          <li><a href="./" aria-current="page">Home</a></li>
+          <li><a href="services">Services</a></li>
+          <li><a href="prices">Prices</a></li>
+          <li><a href="workshop">Live workshop</a></li>
+          <li><a class="nav__cta" href="book">Book a slot</a></li>
+        </ul>
+        <a class="nav__book" href="book">Book</a>
+        <button class="icon-btn nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero__content">
+          <p class="eyebrow">Family-run garage since 2004</p>
+          <h1 class="hero__title" id="hero-title">Fixed right.<br><span>Priced straight.</span></h1>
+          <p class="hero__lead">Brakes, tyres, servicing and the weird noise your car started making on Tuesday.</p>
+          <div class="hero__actions">
+            <a class="btn btn--yellow" href="book">Book a slot</a>
+            <a class="btn btn--line" href="services#noise">What's that noise?</a>
+          </div>
+          <ul class="hero__trust">
+            <li><svg class="icon" aria-hidden="true"><use href="icons.svg#i-star"/></svg><span><strong>Fixed</strong> quote before any work</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="icons.svg#i-shield"/></svg><span><strong>12 months</strong> warranty</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="icons.svg#i-tag"/></svg><span><strong>£0</strong> first check</span></li>
+          </ul>
+        </div>
+        <div class="hero__visual">
+          <picture>
+            <source srcset="img/mechanic.webp" type="image/webp">
+            <img class="hero__img" src="img/mechanic.jpg" alt="A mechanic leaning under an open bonnet, working on the engine" width="1000" height="1333" fetchpriority="high">
+          </picture>
+          <a class="hero__ticket" href="workshop">
+            <p class="ticket__label">Workshop board · simulated</p>
+            <p class="ticket__main"><strong id="hero-free">2 of 6</strong><span id="hero-free-label"> bays free</span></p>
+            <p class="ticket__sub" id="hero-next">Next free slot today: 14:30</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key numbers -->
+    <section class="stats" aria-label="The garage in numbers">
+      <ul class="wrap">
+        <li><strong data-count="22" data-since="2004">22</strong><span>years on Foundry Lane</span></li>
+        <li><strong data-count="41800">41,800</strong><span>cars fixed</span></li>
+        <li><strong data-count="2">2</strong><span>hours to your quote</span></li>
+        <li><strong data-count="9">9</strong><span>qualified mechanics</span></li>
+      </ul>
+      <p class="wrap stats__note">Sample figures for this fictional garage</p>
+    </section>
+
+    <!-- Popular services -->
+    <section class="section" aria-labelledby="popular-title">
+      <div class="wrap stack">
+        <div class="head head--row">
+          <div class="head">
+            <p class="eyebrow">What we fix</p>
+            <h2 class="title" id="popular-title">Most jobs done <span>the same day.</span></h2>
+          </div>
+          <a class="more-link" href="services">All six services</a>
+        </div>
+        <div class="services">
+          <a class="service" href="services#servicing">
+            <div class="service__media">
+              <img class="service__img" src="img/engine-gold.jpg" alt="" width="960" height="640" loading="lazy" decoding="async">
+              <p class="service__price">From £149</p>
+            </div>
+            <div class="service__body">
+              <span class="service__icon" aria-hidden="true"><svg class="icon"><use href="icons.svg#i-oil"/></svg></span>
+              <h3>Servicing &amp; oil</h3>
+              <p>Oil, filters and a proper check, stamped in your service book.</p>
+              <span class="service__more">See details</span>
+            </div>
+          </a>
+          <a class="service" href="services#brakes">
+            <div class="service__media">
+              <img class="service__img" src="img/brake-disc.jpg" alt="" width="1000" height="563" loading="lazy" decoding="async">
+              <p class="service__price">From £120 per axle</p>
+            </div>
+            <div class="service__body">
+              <span class="service__icon" aria-hidden="true"><svg class="icon"><use href="icons.svg#i-brake"/></svg></span>
+              <h3>Brakes</h3>
+              <p>Pads, discs, fluid and that squeal you have been ignoring.</p>
+              <span class="service__more">See details</span>
+            </div>
+          </a>
+          <a class="service" href="services#tyres">
+            <div class="service__media">
+              <img class="service__img" src="img/tyre.jpg" alt="" width="960" height="1280" loading="lazy" decoding="async">
+              <p class="service__price">From £65 per tyre</p>
+            </div>
+            <div class="service__body">
+              <span class="service__icon" aria-hidden="true"><svg class="icon"><use href="icons.svg#i-tyre"/></svg></span>
+              <h3>Tyres &amp; wheels</h3>
+              <p>Fitting, balancing, puncture repair and four-wheel alignment.</p>
+              <span class="service__more">See details</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works: hover (or tap) a step to see what you get at that stage -->
+    <section class="section section--tint" aria-labelledby="how-title">
+      <div class="wrap stack">
+        <div class="head">
+          <p class="eyebrow">How it works</p>
+          <h2 class="title" id="how-title">No surprises. <span>Ever.</span></h2>
+          <p class="lead">The bit people hate about garages is not knowing what is happening or what it will cost. So we tell you, in writing, at every step.</p>
+        </div>
+        <div class="how">
+          <ol class="steps" id="steps">
+            <li><button class="step is-active" type="button" aria-pressed="true"><span class="step__num">01</span><span class="step__body"><span class="step__title">Book in two minutes</span><span class="step__text">Pick a day and time online or call us. Tell us what is wrong in your own words. "It goes clunk on the roundabout" is fine.</span></span></button></li>
+            <li><button class="step" type="button" aria-pressed="false"><span class="step__num">02</span><span class="step__body"><span class="step__title">Drop it off, or we collect</span><span class="step__text">Leave the keys at the desk from 7:45, or we pick the car up from your home or work for free within five miles.</span></span></button></li>
+            <li><button class="step" type="button" aria-pressed="false"><span class="step__num">03</span><span class="step__body"><span class="step__title">Free check, quote by text</span><span class="step__text">A mechanic texts you photos of what they found, with a fixed price for each job. Urgent things are marked red, things that can wait are green.</span></span></button></li>
+            <li><button class="step" type="button" aria-pressed="false"><span class="step__num">04</span><span class="step__body"><span class="step__title">You say yes, we fix it</span><span class="step__text">Reply YES to the jobs you want. Nothing else gets touched. If we find something new, we stop and ask first.</span></span></button></li>
+            <li><button class="step" type="button" aria-pressed="false"><span class="step__num">05</span><span class="step__body"><span class="step__title">Pay and drive away</span><span class="step__text">Pay the quoted price, not a penny more. You get the old parts back, a printed report and 12 months of warranty.</span></span></button></li>
+          </ol>
+          <aside class="how__card" id="how-card" aria-live="polite">
+            <p class="how__step" id="how-step">Step 1 of 5</p>
+            <p class="how__big" id="how-big">2 min</p>
+            <p class="how__caption" id="how-caption">to book online</p>
+            <ul class="how__facts" id="how-facts"></ul>
+            <p class="how__hint">Point at or tap a step to see what you get at that stage.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section" aria-labelledby="reviews-title">
+      <div class="wrap reviews">
+        <div class="reviews__summary">
+          <p class="eyebrow">Reviews</p>
+          <h2 class="title" id="reviews-title">4.9 <span>out of 5.</span></h2>
+          <p class="reviews__count">Sample reviews for this fictional garage</p>
+          <ul class="reviews__bars" aria-label="Rating breakdown">
+            <li><span>5 ★</span><span class="bar"><span style="width: 92%"></span></span><span>1,963</span></li>
+            <li><span>4 ★</span><span class="bar"><span style="width: 6%"></span></span><span>128</span></li>
+            <li><span>3 ★</span><span class="bar"><span style="width: 1.3%"></span></span><span>28</span></li>
+            <li><span>2 ★</span><span class="bar"><span style="width: 0.4%"></span></span><span>9</span></li>
+            <li><span>1 ★</span><span class="bar"><span style="width: 0.3%"></span></span><span>6</span></li>
+          </ul>
+        </div>
+        <div class="reviews__list">
+          <figure class="review">
+            <p class="review__stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote>“Another garage quoted me £900 for the clutch. Ray's lads found it was a £140 cable. Honest people. Won't go anywhere else.”</blockquote>
+            <figcaption><strong>Darren M.</strong> · Ford Transit · Diagnostics</figcaption>
+          </figure>
+          <figure class="review">
+            <p class="review__stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote>“They texted me photos of my brake discs before doing anything. I've never had a garage do that. Done by lunchtime.”</blockquote>
+            <figcaption><strong>Shona K.</strong> · Toyota Yaris · Brakes</figcaption>
+          </figure>
+          <figure class="review">
+            <p class="review__stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote>“Picked my van up from the site at 8, back at 4 with a full service. Didn't lose a day's work. That's worth everything to me.”</blockquote>
+            <figcaption><strong>Marek P.</strong> · VW Transporter · Full service</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to action -->
+    <section class="cta-band" aria-labelledby="cta-title">
+      <img class="cta-band__img" src="img/red-volvo-1600.webp" srcset="img/red-volvo-1600.webp 1600w, img/red-volvo-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1600" loading="lazy" decoding="async">
+      <div class="wrap">
+        <h2 class="title" id="cta-title">Back on the road, <span>often by tonight.</span></h2>
+        <p class="lead">Most jobs are done the same day, and we tell you up front if yours will take longer. Book online in two minutes, or call and talk to a mechanic.</p>
+        <div class="cta-band__actions">
+          <a class="btn btn--yellow" href="book">Book a slot</a>
+          <p class="cta-band__phone">or call <a href="tel:+441632960229">01632 960229</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <a class="brand" href="./">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M18 4 9 18h6l-2 10 10-15h-6z"/></svg>
+          <span>Torque <b>&amp;</b> Thunder</span>
+        </a>
+        <p class="footer__tag">Honest car repairs on Foundry Lane since 2004.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Find us</h3>
+        <address>
+          Unit 7, Foundry Lane<br>
+          Millbrook<br>
+          <a href="tel:+441632960229">01632 960229</a><br>
+          hello@torqueandthunder.example
+        </address>
+      </div>
+      <div class="footer__col">
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="services">Services</a></li>
+          <li><a href="prices">Prices</a></li>
+          <li><a href="workshop">Live workshop</a></li>
+          <li><a href="book">Book a slot</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__note">
+      <div class="wrap">
+        <p>Torque &amp; Thunder Garage is a made-up business. This site is a demo project.</p>
+        <a class="code-link" href="https://github.com/vladlox-creator/torque-thunder">See the code</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

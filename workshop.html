@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live workshop · Torque &amp; Thunder</title>
+  <meta name="description" content="A simulated bay board showing a typical day on our six ramps, and a repair tracker for bookings made on this demo site.">
+  <link rel="canonical" href="https://vladlox-creator.github.io/torque-thunder/workshop">
+  <!-- Link previews in chats and social apps -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Torque &amp; Thunder Garage">
+  <meta property="og:title" content="Live workshop · Torque &amp; Thunder">
+  <meta property="og:description" content="A simulated bay board showing a typical day on our six ramps, and a repair tracker for bookings made on this demo site.">
+  <meta property="og:image" content="https://vladlox-creator.github.io/torque-thunder/img/workshop.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#17181a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317181a'/%3E%3Cpath d='M18 4 9 18h6l-2 10 10-15h-6z' fill='%23ffc21a'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="logic.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="workshop.js" defer></script>
+</head>
+<body data-page="workshop">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Live opening status, phone and address -->
+  <!-- Portfolio demo notice: the garage, its numbers and reviews are made up -->
+  <p class="demo-bar">Demo project. The garage is fictional.</p>
+
+  <div class="topbar">
+    <div class="wrap">
+      <p class="topbar__status"><span class="status-dot" data-open-dot aria-hidden="true"></span><span data-open-text>Open today 08:00–19:00</span></p>
+      <p class="topbar__contact">
+        <a href="tel:+441632960229">01632 960229</a>
+        <span class="topbar__addr">Unit 7, Foundry Lane, Millbrook</span>
+      </p>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Torque &amp; Thunder, home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M18 4 9 18h6l-2 10 10-15h-6z"/></svg>
+        <span>Torque <b>&amp;</b> Thunder</span>
+      </a>
+      <nav class="nav__right" aria-label="Primary">
+        <ul class="nav__links" id="nav-links">
+          <li><a href="./">Home</a></li>
+          <li><a href="services">Services</a></li>
+          <li><a href="prices">Prices</a></li>
+          <li><a href="workshop" aria-current="page">Live workshop</a></li>
+          <li><a class="nav__cta" href="book">Book a slot</a></li>
+        </ul>
+        <a class="nav__book" href="book">Book</a>
+        <button class="icon-btn nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head" aria-labelledby="page-title">
+      <div class="wrap">
+        <p class="crumbs"><a href="./">Home</a><span aria-hidden="true">/</span><span>Live workshop</span></p>
+        <h1 class="title" id="page-title">The workshop, <span>right now.</span></h1>
+        <p class="lead">Six bays, nine mechanics. See what is on the ramps, how far along each job is, and check on your own car with your job number.</p>
+        <p class="page-head__demo">Demo: the board is a simulation of a typical day, and the tracker only knows bookings made in this browser.</p>
+        <ul class="page-head__chips">
+          <li><span class="status-dot" data-open-dot aria-hidden="true"></span><span data-open-text>Open today 08:00–19:00</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Live board, simulated from the time of day -->
+    <section class="section" aria-labelledby="board-title">
+      <div class="wrap stack">
+        <div class="board-panel">
+          <div class="board__top">
+            <h2 class="board__title" id="board-title">Bay board</h2>
+            <p class="board__clock" id="board-clock">—</p>
+          </div>
+          <p class="board__closed" id="board-closed" hidden>We're closed right now, so this is a typical late morning on the ramps. The live board starts again when we open.</p>
+          <ol class="bays" id="bays" aria-live="off"></ol>
+        </div>
+
+        <div class="tracker" id="tracker">
+          <div class="tracker__intro">
+            <h3>Track your repair</h3>
+            <p>Use the job number from your booking on this site, or try the example <button type="button" class="link" id="track-example">TT-4821</button>.</p>
+          </div>
+          <form class="tracker__form" id="track-form" novalidate>
+            <label class="sr-only" for="track-input">Job number</label>
+            <input id="track-input" name="job" type="text" placeholder="TT-0000" autocomplete="off" spellcheck="false" maxlength="7">
+            <button class="btn btn--yellow" type="submit">Check</button>
+          </form>
+          <p class="field__error" id="track-error"></p>
+          <div class="tracker__result" id="track-result" hidden aria-live="polite">
+            <p class="tracker__car" id="track-car"></p>
+            <ol class="tracker__steps" id="track-steps"></ol>
+            <p class="tracker__eta" id="track-eta"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Owner quote over a sharp workshop photo -->
+    <section class="band" aria-label="A word from the owner">
+      <img class="band__img" src="img/spanners.jpg" alt="Spanners of every size hanging in a row on a workshop wall" width="1000" height="734" loading="lazy" decoding="async">
+      <div class="wrap">
+        <p class="band__quote">“We fix every car like it's our mum's. <span>Then we tell you exactly what we did.</span>”</p>
+        <p class="band__by">Ray Doyle · owner, mechanic for 31 years</p>
+      </div>
+    </section>
+
+    <!-- About the garage -->
+    <section class="section section--tint" aria-labelledby="about-title">
+      <div class="wrap about">
+        <div class="about__text">
+          <p class="eyebrow">About the garage</p>
+          <h2 class="title" id="about-title">Twenty-two years <span>on Foundry Lane.</span></h2>
+          <p>Ray opened the garage in 2004 with two ramps and one rule: tell people the truth about their car. It now has six bays, nine qualified mechanics and its own paint booth, and the rule hasn't changed.</p>
+          <p>Every mechanic is trained on hybrids and electric drivetrains, and every job is signed off by a second mechanic before the car goes back to you.</p>
+          <a class="more-link" href="book">Book a slot</a>
+        </div>
+        <ul class="facts">
+          <li><strong>6</strong><span>bays, including a paint booth</span></li>
+          <li><strong>9</strong><span>qualified mechanics</span></li>
+          <li><strong>2</strong><span>mechanics sign off every job</span></li>
+          <li><strong>4</strong><span>free courtesy cars</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <a class="brand" href="./">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M18 4 9 18h6l-2 10 10-15h-6z"/></svg>
+          <span>Torque <b>&amp;</b> Thunder</span>
+        </a>
+        <p class="footer__tag">Honest car repairs on Foundry Lane since 2004.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Find us</h3>
+        <address>
+          Unit 7, Foundry Lane<br>
+          Millbrook<br>
+          <a href="tel:+441632960229">01632 960229</a><br>
+          hello@torqueandthunder.example
+        </address>
+      </div>
+      <div class="footer__col">
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="services">Services</a></li>
+          <li><a href="prices">Prices</a></li>
+          <li><a href="workshop">Live workshop</a></li>
+          <li><a href="book">Book a slot</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__note">
+      <div class="wrap">
+        <p>Torque &amp; Thunder Garage is a made-up business. This site is a demo project.</p>
+        <a class="code-link" href="https://github.com/vladlox-creator/torque-thunder">See the code</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

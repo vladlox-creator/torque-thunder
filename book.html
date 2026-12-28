@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a slot · Torque &amp; Thunder</title>
+  <meta name="description" content="Book a free check or a service online in two minutes. Pick a day and drop-off time, tell us what&#x27;s wrong, and get a fixed quote by text.">
+  <link rel="canonical" href="https://vladlox-creator.github.io/torque-thunder/book">
+  <!-- Link previews in chats and social apps -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Torque &amp; Thunder Garage">
+  <meta property="og:title" content="Book a slot · Torque &amp; Thunder">
+  <meta property="og:description" content="Book a free check or a service online in two minutes. Pick a day and drop-off time, tell us what&#x27;s wrong, and get a fixed quote by text.">
+  <meta property="og:image" content="https://vladlox-creator.github.io/torque-thunder/img/spanners.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#17181a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317181a'/%3E%3Cpath d='M18 4 9 18h6l-2 10 10-15h-6z' fill='%23ffc21a'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="logic.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="cars.js" defer></script>
+  <script src="book.js" defer></script>
+</head>
+<body data-page="book">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Live opening status, phone and address -->
+  <!-- Portfolio demo notice: the garage, its numbers and reviews are made up -->
+  <p class="demo-bar">Demo project. The garage is fictional.</p>
+
+  <div class="topbar">
+    <div class="wrap">
+      <p class="topbar__status"><span class="status-dot" data-open-dot aria-hidden="true"></span><span data-open-text>Open today 08:00–19:00</span></p>
+      <p class="topbar__contact">
+        <a href="tel:+441632960229">01632 960229</a>
+        <span class="topbar__addr">Unit 7, Foundry Lane, Millbrook</span>
+      </p>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Torque &amp; Thunder, home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M18 4 9 18h6l-2 10 10-15h-6z"/></svg>
+        <span>Torque <b>&amp;</b> Thunder</span>
+      </a>
+      <nav class="nav__right" aria-label="Primary">
+        <ul class="nav__links" id="nav-links">
+          <li><a href="./">Home</a></li>
+          <li><a href="services">Services</a></li>
+          <li><a href="prices">Prices</a></li>
+          <li><a href="workshop">Live workshop</a></li>
+          <li><a class="nav__cta" href="book" aria-current="page">Book a slot</a></li>
+        </ul>
+        <button class="icon-btn nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head" aria-labelledby="page-title">
+      <div class="wrap">
+        <p class="crumbs"><a href="./">Home</a><span aria-hidden="true">/</span><span>Book a slot</span></p>
+        <h1 class="title" id="page-title">Pick a time. <span>We'll do the rest.</span></h1>
+        <p class="lead">The check is free. You only pay for work you approve by text.</p>
+      </div>
+    </section>
+
+    <!-- Booking form (front-end only: nothing is sent) -->
+    <section class="section" aria-label="Booking form">
+      <div class="wrap">
+        <div class="book__card">
+          <div class="book__intro">
+            <p class="eyebrow">Your booking</p>
+            <div class="summary" aria-live="polite">
+              <span class="summary__label">So far</span>
+              <p class="summary__line" id="sum-service">Not sure, check it for me</p>
+              <p class="summary__line" id="sum-when">Pick a day and time</p>
+              <p class="summary__price" id="sum-price">Free check</p>
+            </div>
+            <ul class="ticks">
+              <li>Free check, no obligation</li>
+              <li>Fixed quote by text before any work</li>
+              <li>12-month warranty on the job</li>
+            </ul>
+            <p class="book__phone">Rather talk? Call <a href="tel:+441632960229">01632 960229</a></p>
+          </div>
+
+          <form class="booking" id="book-form" novalidate>
+            <ol class="book-progress" id="book-progress" aria-label="Booking steps">
+              <li aria-current="step"><span>1</span>Car</li>
+              <li><span>2</span>Service</li>
+              <li><span>3</span>Time</li>
+              <li><span>4</span>Contact</li>
+              <li><span>5</span>Review</li>
+            </ol>
+            <div class="form bstep" data-step="1">
+              <div class="bstep__head field--wide">
+                <h2 class="bstep__title" id="step-1-title" tabindex="-1">Your car</h2>
+                <p class="bstep__lead">Make and model is enough. We use it to work out the price.</p>
+              </div>
+            <div class="field">
+              <label for="f-car">Car make and model</label>
+              <div class="car-box">
+                <input id="f-car" name="car" type="text" autocomplete="off" placeholder="e.g. Ford Focus" required
+                  role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="car-list">
+                <ul class="car-list" id="car-list" role="listbox" aria-label="Matching cars" hidden></ul>
+              </div>
+              <p class="field__hint" id="f-car-hint" aria-live="polite"></p>
+              <div class="car-unknown" id="car-unknown" hidden>
+                <p>We don't have this model on our list yet.</p>
+                <button class="car-unknown__btn" type="button" id="car-describe">Tell us about your car</button>
+              </div>
+              <p class="field__error" id="f-car-error"></p>
+            </div>
+            <div class="field">
+              <label for="f-plate">Number plate <span class="field__opt">Optional</span></label>
+              <input class="plate" id="f-plate" name="plate" type="text" maxlength="8" placeholder="AB12 CDE" autocomplete="off" spellcheck="false">
+            </div>
+              <div class="bstep__nav">
+                <span></span>
+                <button class="btn btn--yellow" type="button" data-go="next">Next</button>
+              </div>
+            </div>
+            <div class="form bstep" data-step="2" hidden>
+              <div class="bstep__head field--wide">
+                <h2 class="bstep__title" id="step-2-title" tabindex="-1">What do you need?</h2>
+                <p class="bstep__lead">Not sure? Leave it on the free check and tell us what you've noticed.</p>
+              </div>
+              <div class="field field--wide">
+                <label for="f-service">Service</label>
+                <select id="f-service" name="service">
+                  <option value="check">Not sure, check it for me (free)</option>
+                  <option value="basic">Basic service</option>
+                  <option value="full">Full service</option>
+                  <option value="major">Major service</option>
+                  <option value="brakes">Brakes</option>
+                  <option value="tyres">Tyres and wheels</option>
+                  <option value="diagnostics">Diagnostics / warning light</option>
+                  <option value="suspension">Suspension and steering</option>
+                  <option value="bodywork">Bodywork estimate</option>
+                </select>
+              </div>
+              <div class="field field--wide">
+                <label for="f-notes">What's wrong, in your own words <span class="field__opt">Optional</span></label>
+                <textarea id="f-notes" name="notes" rows="3" maxlength="500" placeholder="It goes clunk on the roundabout…"></textarea>
+              </div>
+              <div class="field field--wide" id="photo-field" hidden>
+                <label for="f-photo">A photo of the damage <span class="field__opt">Optional</span></label>
+                <input id="f-photo" name="photo" type="file" accept="image/*">
+                <p class="field__hint">We use it to give you a free estimate. In this demo it stays on your device.</p>
+              </div>
+              <div class="bstep__nav">
+                <button class="btn btn--line" type="button" data-go="back">Back</button>
+                <button class="btn btn--yellow" type="button" data-go="next">Next</button>
+              </div>
+            </div>
+            <div class="form bstep" data-step="3" hidden>
+              <div class="bstep__head field--wide">
+                <h2 class="bstep__title" id="step-3-title" tabindex="-1">Pick a time</h2>
+                <p class="bstep__lead">Sample availability for this demo. Times shown in your time zone.</p>
+              </div>
+              <fieldset class="field field--wide">
+                <legend>Day</legend>
+                <div class="days" id="days" role="radiogroup" aria-label="Day"></div>
+              </fieldset>
+              <fieldset class="field field--wide">
+                <legend>Drop-off time</legend>
+                <div class="slots" id="slots" role="radiogroup" aria-label="Drop-off time"></div>
+                <p class="field__error" id="f-slot-error"></p>
+              </fieldset>
+              <label class="check field--wide">
+                <input type="checkbox" name="collect" id="f-collect">
+                <span>Collect my car from home or work (free within 5 miles)</span>
+              </label>
+              <div class="bstep__nav">
+                <button class="btn btn--line" type="button" data-go="back">Back</button>
+                <button class="btn btn--yellow" type="button" data-go="next">Next</button>
+              </div>
+            </div>
+            <div class="form bstep" data-step="4" hidden>
+              <div class="bstep__head field--wide">
+                <h2 class="bstep__title" id="step-4-title" tabindex="-1">Your details</h2>
+                <p class="bstep__lead">We only use these for this booking.</p>
+              </div>
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+              <p class="field__error" id="f-name-error"></p>
+            </div>
+            <div class="field">
+              <label for="f-contact">Email</label>
+              <input id="f-contact" name="contact" type="email" autocomplete="email" placeholder="you@example.com" required>
+              <p class="field__error" id="f-contact-error"></p>
+            </div>
+            <div class="field">
+              <label for="f-phone">Mobile, for your quote by text</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="07700 900123" required>
+              <p class="field__error" id="f-phone-error"></p>
+            </div>
+              <div class="bstep__nav">
+                <button class="btn btn--line" type="button" data-go="back">Back</button>
+                <button class="btn btn--yellow" type="button" data-go="next">Next</button>
+              </div>
+            </div>
+            <div class="form bstep" data-step="5" hidden>
+              <div class="bstep__head field--wide">
+                <h2 class="bstep__title" id="step-5-title" tabindex="-1">Check and confirm</h2>
+                <p class="bstep__lead">Make sure everything is right. You can still change anything.</p>
+              </div>
+              <dl class="breview field--wide" id="review-list"></dl>
+              <p class="breview__price field--wide" id="review-price"></p>
+              <p class="breview__demo field--wide"><strong>Demo booking.</strong> Torque &amp; Thunder is fictional: this booking is saved in this browser only. No garage receives it and no email or text is sent.</p>
+              <div class="bstep__nav">
+                <button class="btn btn--line" type="button" data-go="back">Back</button>
+                <button class="btn btn--yellow" type="submit">Confirm booking</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="success" id="success" hidden tabindex="-1">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M15 24.5l6 6 12-13"/></svg>
+            <h2>You're booked in</h2>
+            <p id="success-text">See you soon.</p>
+            <p class="success__ref">Job number <strong id="success-ref">TT-0000</strong></p>
+            <div class="hero__actions">
+              <a class="btn btn--yellow" href="workshop">Open the live workshop</a>
+              <a class="btn btn--line" id="add-calendar" href="#" download="torque-thunder-booking.ics">Add to calendar</a>
+              <button class="btn btn--line" type="button" id="reset-form">Book another car</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit us -->
+    <!-- Bookings saved in this browser; filled and cancelled by script.js -->
+    <section class="section" id="my-bookings" aria-labelledby="bookings-title" hidden>
+      <div class="wrap stack">
+        <div class="head">
+          <p class="eyebrow">Your bookings</p>
+          <h2 class="title" id="bookings-title">Booked <span>in.</span></h2>
+        </div>
+        <ul class="bookings" id="bookings-list"></ul>
+      </div>
+    </section>
+
+    <!-- A known make with a model we don't have: the customer describes the car instead -->
+    <dialog class="sheet sheet--small" id="car-dialog" aria-labelledby="car-title">
+      <form class="sheet__body" id="car-form" novalidate>
+        <p class="eyebrow">Tell us about your car</p>
+        <h2 class="sheet__title" id="car-title">We couldn't find your car</h2>
+        <p class="car-what">We don't have the <strong id="car-name"></strong> on our list yet. Tell us a bit more so we can price it.</p>
+        <fieldset class="field">
+          <legend>Body type</legend>
+          <div class="body-types">
+            <label class="body-type"><input type="radio" name="body" value="small"><span>Small or sports</span><small>Fiesta, MX-5</small></label>
+            <label class="body-type"><input type="radio" name="body" value="family"><span>Family car</span><small>Golf, Octavia</small></label>
+            <label class="body-type"><input type="radio" name="body" value="large"><span>SUV or van</span><small>X5, Transit</small></label>
+          </div>
+        </fieldset>
+        <div class="car-details__row">
+          <div class="field">
+            <label for="f-fuel">Fuel</label>
+            <select id="f-fuel" name="fuel">
+              <option value="">Choose fuel</option>
+              <option>Petrol</option>
+              <option>Diesel</option>
+              <option>Hybrid</option>
+              <option>Plug-in hybrid</option>
+              <option>Electric</option>
+              <option>LPG</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-year">Year</label>
+            <input id="f-year" name="year" type="number" inputmode="numeric" min="1950" placeholder="2019">
+          </div>
+        </div>
+        <p class="field__error" id="car-form-error"></p>
+        <div class="hero__actions">
+          <button class="btn btn--yellow" type="submit">Use this car</button>
+          <button class="btn btn--line" type="button" id="car-change">Change the car</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Cancel a booking: ask why, then thank them -->
+    <dialog class="sheet sheet--small" id="cancel-dialog" aria-labelledby="cancel-title">
+      <form class="sheet__body" id="cancel-form" novalidate>
+        <p class="eyebrow">Cancel booking</p>
+        <h2 class="sheet__title" id="cancel-title">Cancel TT-0000?</h2>
+        <p id="cancel-what"></p>
+        <div class="field">
+          <label for="f-reason">Why are you cancelling? <span class="field__opt">Optional</span></label>
+          <textarea id="f-reason" name="reason" rows="3" maxlength="500" placeholder="Found another time, fixed it myself, changed my mind…"></textarea>
+        </div>
+        <div class="hero__actions">
+          <button class="btn btn--yellow" type="submit">Cancel booking</button>
+          <button class="btn btn--line" type="button" id="cancel-keep">Keep my booking</button>
+        </div>
+      </form>
+      <div class="sheet__body" id="cancel-done" hidden tabindex="-1">
+        <p class="eyebrow">Cancelled</p>
+        <h2 class="sheet__title">Thanks for letting us know.</h2>
+        <p id="cancel-thanks">Your slot is free again. Your feedback helps us get better.</p>
+        <div class="hero__actions">
+          <a class="btn btn--yellow" href="#main" id="cancel-rebook">Book another time</a>
+          <button class="btn btn--line" type="button" id="cancel-close">Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <section class="section section--tint" aria-labelledby="visit-title">
+      <div class="wrap stack">
+        <div class="head">
+          <p class="eyebrow">Visit us</p>
+          <h2 class="title" id="visit-title">Find the <span>yellow door.</span></h2>
+        </div>
+        <div class="visit">
+          <div class="visit__card">
+            <h3>Opening hours</h3>
+            <div class="hours">
+              <p class="hours__status"><span class="status-dot" data-open-dot aria-hidden="true"></span><span data-open-text>Open today 08:00–19:00</span></p>
+              <ul class="hours__list">
+                <li data-days="1 2 3 4 5"><span>Monday – Friday</span><span>08:00 – 19:00</span></li>
+                <li data-days="6"><span>Saturday</span><span>09:00 – 15:00</span></li>
+                <li data-days="0"><span>Sunday</span><span>Closed</span></li>
+              </ul>
+            </div>
+            <h3>Address</h3>
+            <address><strong>Unit 7, Foundry Lane, Millbrook</strong><br>Keys at the desk from 7:45. Free parking for customers.<br>01632 960229 · hello@torqueandthunder.example</address>
+          </div>
+          <div class="faq__list">
+            <details>
+              <summary>Can I wait while you work on it?</summary>
+              <p>Yes. Jobs under two hours can be done while you wait. There is coffee, Wi-Fi and a TV with the football on.</p>
+            </details>
+            <details>
+              <summary>Do you take walk-ins?</summary>
+              <p>For tyres and quick checks, usually yes. For anything else, booking a slot means we have the parts ready when you arrive.</p>
+            </details>
+            <details>
+              <summary>Can you collect my car?</summary>
+              <p>Yes, free within five miles of the garage. Tick the box in the form and we'll text you to arrange a time.</p>
+            </details>
+            <details>
+              <summary>What if I need to change my slot?</summary>
+              <p>Reply to our confirmation text or call us. Changes are free up to the morning of your booking.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <a class="brand" href="./">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M18 4 9 18h6l-2 10 10-15h-6z"/></svg>
+          <span>Torque <b>&amp;</b> Thunder</span>
+        </a>
+        <p class="footer__tag">Honest car repairs on Foundry Lane since 2004.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Find us</h3>
+        <address>
+          Unit 7, Foundry Lane<br>
+          Millbrook<br>
+          <a href="tel:+441632960229">01632 960229</a><br>
+          hello@torqueandthunder.example
+        </address>
+      </div>
+      <div class="footer__col">
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="services">Services</a></li>
+          <li><a href="prices">Prices</a></li>
+          <li><a href="workshop">Live workshop</a></li>
+          <li><a href="book">Book a slot</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__note">
+      <div class="wrap">
+        <p>Torque &amp; Thunder Garage is a made-up business. This site is a demo project.</p>
+        <a class="code-link" href="https://github.com/vladlox-creator/torque-thunder">See the code</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

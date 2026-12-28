@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services · Torque &amp; Thunder</title>
+  <meta name="description" content="Servicing, brakes, tyres, diagnostics, suspension and bodywork, with prices and what is included.">
+  <link rel="canonical" href="https://vladlox-creator.github.io/torque-thunder/services">
+  <!-- Link previews in chats and social apps -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Torque &amp; Thunder Garage">
+  <meta property="og:title" content="Services · Torque &amp; Thunder">
+  <meta property="og:description" content="Servicing, brakes, tyres, diagnostics, suspension and bodywork, with prices and what is included.">
+  <meta property="og:image" content="https://vladlox-creator.github.io/torque-thunder/img/engine-bay.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#17181a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317181a'/%3E%3Cpath d='M18 4 9 18h6l-2 10 10-15h-6z' fill='%23ffc21a'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="logic.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="services.js" defer></script>
+</head>
+<body data-page="services">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Live opening status, phone and address -->
+  <!-- Portfolio demo notice: the garage, its numbers and reviews are made up -->
+  <p class="demo-bar">Demo project. The garage is fictional.</p>
+
+  <div class="topbar">
+    <div class="wrap">
+      <p class="topbar__status"><span class="status-dot" data-open-dot aria-hidden="true"></span><span data-open-text>Open today 08:00–19:00</span></p>
+      <p class="topbar__contact">
+        <a href="tel:+441632960229">01632 960229</a>
+        <span class="topbar__addr">Unit 7, Foundry Lane, Millbrook</span>
+      </p>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Torque &amp; Thunder, home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M18 4 9 18h6l-2 10 10-15h-6z"/></svg>
+        <span>Torque <b>&amp;</b> Thunder</span>
+      </a>
+      <nav class="nav__right" aria-label="Primary">
+        <ul class="nav__links" id="nav-links">
+          <li><a href="./">Home</a></li>
+          <li><a href="services" aria-current="page">Services</a></li>
+          <li><a href="prices">Prices</a></li>
+          <li><a href="workshop">Live workshop</a></li>
+          <li><a class="nav__cta" href="book">Book a slot</a></li>
+        </ul>
+        <a class="nav__book" href="book">Book</a>
+        <button class="icon-btn nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head" aria-labelledby="page-title">
+      <div class="wrap">
+        <p class="crumbs"><a href="./">Home</a><span aria-hidden="true">/</span><span>Services</span></p>
+        <h1 class="title" id="page-title">Everything your car needs. <span>Under one roof.</span></h1>
+        <p class="lead">Petrol, diesel, hybrid and vans up to 3.5 tonnes. Genuine or quality-matched parts, your choice, and the old parts handed back so you can see what we replaced.</p>
+        <ul class="page-head__chips">
+          <li><strong>6</strong> services</li>
+          <li><strong>Same day</strong> for most jobs</li>
+          <li><strong>12 months</strong> warranty</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- All services: each card opens a detail sheet -->
+    <section class="section" aria-labelledby="all-title">
+      <div class="wrap stack">
+        <div class="head">
+          <p class="eyebrow">What we fix</p>
+          <h2 class="title" id="all-title">Pick a job <span>to see the detail.</span></h2>
+        </div>
+        <div class="services">
+          <article class="service" id="servicing">
+            <div class="service__media">
+              <img class="service__img" src="img/engine-gold.jpg" alt="" width="960" height="640" loading="lazy" decoding="async">
+              <p class="service__price">From £149</p>
+            </div>
+            <div class="service__body">
+              <span class="service__icon" aria-hidden="true"><svg class="icon"><use href="icons.svg#i-oil"/></svg></span>
+              <h3><button class="service__open" type="button" data-service="servicing" aria-haspopup="dialog">Servicing &amp; oil</button></h3>
+              <p>Oil, filters and a proper check, stamped in your service book.</p>
+              <span class="service__more" aria-hidden="true">What's included</span>
+            </div>
+          </article>
+          <article class="service" id="brakes">
+            <div class="service__media">
+              <img class="service__img" src="img/brake-disc.jpg" alt="" width="1000" height="563" loading="lazy" decoding="async">
+              <p class="service__price">From £120 per axle</p>
+            </div>
+            <div class="service__body">
+              <span class="service__icon" aria-hidden="true"><svg class="icon"><use href="icons.svg#i-brake"/></svg></span>
+              <h3><button class="service__open" type="button" data-service="brakes" aria-haspopup="dialog">Brakes</button></h3>
+              <p>Pads, discs, fluid and that squeal you have been ignoring.</p>
+              <span class="service__more" aria-hidden="true">What's included</span>
+            </div>
+          </article>
+          <article class="service" id="tyres">
+            <div class="service__media">
+              <img class="service__img" src="img/tyre.jpg" alt="" width="960" height="1280" loading="lazy" decoding="async">
+              <p class="service__price">From £65 per tyre</p>
+            </div>
+            <div class="service__body">
+              <span class="service__icon" aria-hidden="true"><svg class="icon"><use href="icons.svg#i-tyre"/></svg></span>
+              <h3><button class="service__open" type="button" data-service="tyres" aria-haspopup="dialog">Tyres &amp; wheels</button></h3>
+              <p>Fitting, balancing, puncture repair and four-wheel alignment.</p>
+              <span class="service__more" aria-hidden="true">What's included</span>
+            </div>
+          </article>
+          <article class="service" id="diagnostics">
+            <div class="service__media">
+              <img class="service__img" src="img/engine-bw.jpg" alt="" width="960" height="634" loading="lazy" decoding="async">
+              <p class="service__price">£60, free if we fix it</p>
+            </div>
+            <div class="service__body">
+              <span class="service__icon" aria-hidden="true"><svg class="icon"><use href="icons.svg#i-gauge"/></svg></span>
+              <h3><button class="service__open" type="button" data-service="diagnostics" aria-haspopup="dialog">Diagnostics</button></h3>
+              <p>Warning light on? We find the real cause, not just clear the code.</p>
+              <span class="service__more" aria-hidden="true">What's included</span>
+            </div>
+          </article>
+          <article class="service" id="suspension">
+            <div class="service__media">
+              <img class="service__img" src="img/suspension.jpg" alt="" width="1000" height="1333" loading="lazy" decoding="async" style="object-position: 50% 60%">
+              <p class="service__price">From £90</p>
+            </div>
+            <div class="service__body">
+              <span class="service__icon" aria-hidden="true"><svg class="icon"><use href="icons.svg#i-spring"/></svg></span>
+              <h3><button class="service__open" type="button" data-service="suspension" aria-haspopup="dialog">Suspension &amp; steering</button></h3>
+              <p>Clunks, knocks and a car that pulls to one side.</p>
+              <span class="service__more" aria-hidden="true">What's included</span>
+            </div>
+          </article>
+          <article class="service" id="bodywork">
+            <div class="service__media">
+              <img class="service__img" src="img/paint.jpg" alt="" width="960" height="640" loading="lazy" decoding="async">
+              <p class="service__price">Free estimate</p>
+            </div>
+            <div class="service__body">
+              <span class="service__icon" aria-hidden="true"><svg class="icon"><use href="icons.svg#i-spray"/></svg></span>
+              <h3><button class="service__open" type="button" data-service="bodywork" aria-haspopup="dialog">Bodywork &amp; paint</button></h3>
+              <p>Dents, scratches and bumper scuffs, colour-matched in our booth.</p>
+              <span class="service__more" aria-hidden="true">What's included</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Where does it hurt? Pick a part of the car -->
+    <section class="section section--tint" id="parts" aria-labelledby="parts-title">
+      <div class="wrap stack">
+        <div class="head">
+          <p class="eyebrow">Know your car</p>
+          <h2 class="title" id="parts-title">Where does <span>it hurt?</span></h2>
+          <p class="lead">Pick a part to see the warning signs, what a fix usually costs and how long it takes. No jargon.</p>
+        </div>
+        <div class="explorer">
+          <div class="explorer__tabs" role="tablist" aria-label="Car parts">
+            <button role="tab" id="tab-engine" aria-selected="true" aria-controls="part-info" data-part="engine"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-engine"/></svg>Engine</button>
+            <button role="tab" id="tab-battery" aria-selected="false" aria-controls="part-info" data-part="battery" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-battery"/></svg>Battery</button>
+            <button role="tab" id="tab-brakes" aria-selected="false" aria-controls="part-info" data-part="brakes" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-brake"/></svg>Brakes</button>
+            <button role="tab" id="tab-tyres" aria-selected="false" aria-controls="part-info" data-part="tyres" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-tyre"/></svg>Tyres</button>
+            <button role="tab" id="tab-suspension" aria-selected="false" aria-controls="part-info" data-part="suspension" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-spring"/></svg>Suspension</button>
+            <button role="tab" id="tab-exhaust" aria-selected="false" aria-controls="part-info" data-part="exhaust" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-exhaust"/></svg>Exhaust</button>
+          </div>
+          <figure class="explorer__photo">
+            <img id="part-photo" src="img/engine-bay.jpg" alt="A dusty car engine bay seen from above" width="1000" height="750" decoding="async">
+          </figure>
+          <div class="explorer__info" id="part-info" role="tabpanel" aria-labelledby="tab-engine">
+            <h3 id="part-name">Engine</h3>
+            <p id="part-text">The engine needs clean oil and a working cooling system above all. Most big engine bills start as a small leak or an ignored warning light.</p>
+            <dl class="specs" id="part-specs"></dl>
+            <h4 class="explorer__sub">Warning signs</h4>
+            <ul class="signs" id="part-signs"></ul>
+            <a class="btn btn--dark" href="book?service=diagnostics" id="part-book">Book engine check</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Noise quiz -->
+    <section class="section" id="noise" aria-labelledby="noise-title">
+      <div class="wrap">
+        <div class="quizbox">
+          <div class="head">
+            <p class="eyebrow">Symptom checker</p>
+            <h2 class="title" id="noise-title">What's <span>that noise?</span></h2>
+            <p class="lead">Noise, brakes, a warning light, tyres or a car that won't start. Pick the problem, answer a question or two, and we'll suggest which service to book, how urgent it looks, and roughly what it costs.</p>
+            <p class="quizbox__note">Guidance from your answers, not a diagnosis. Only a check on the car can confirm the fault.</p>
+          </div>
+          <div class="quiz" id="quiz">
+            <div class="quiz__progress" aria-hidden="true"><span id="quiz-bar"></span></div>
+            <p class="quiz__step" id="quiz-step">Step 1</p>
+            <div id="quiz-stage"></div>
+            <div class="quiz__result" id="quiz-result" hidden tabindex="-1">
+              <p class="eyebrow">Likely area</p>
+              <h3 id="quiz-cause">Worn brake pads</h3>
+              <p class="quiz__urgency" id="quiz-urgency"></p>
+              <p class="quiz__safety" id="quiz-safety" hidden></p>
+              <p class="quiz__why" id="quiz-why"></p>
+              <p class="quiz__price" id="quiz-price"></p>
+              <div class="quiz__actions">
+                <a class="btn btn--yellow" href="book" id="quiz-book">Book with these details</a>
+                <button class="btn btn--line" type="button" id="quiz-restart">Start again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <a class="brand" href="./">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M18 4 9 18h6l-2 10 10-15h-6z"/></svg>
+          <span>Torque <b>&amp;</b> Thunder</span>
+        </a>
+        <p class="footer__tag">Honest car repairs on Foundry Lane since 2004.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Find us</h3>
+        <address>
+          Unit 7, Foundry Lane<br>
+          Millbrook<br>
+          <a href="tel:+441632960229">01632 960229</a><br>
+          hello@torqueandthunder.example
+        </address>
+      </div>
+      <div class="footer__col">
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="services">Services</a></li>
+          <li><a href="prices">Prices</a></li>
+          <li><a href="workshop">Live workshop</a></li>
+          <li><a href="book">Book a slot</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__note">
+      <div class="wrap">
+        <p>Torque &amp; Thunder Garage is a made-up business. This site is a demo project.</p>
+        <a class="code-link" href="https://github.com/vladlox-creator/torque-thunder">See the code</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Service details, filled from SERVICES in script.js -->
+  <dialog class="sheet" id="service-dialog" aria-labelledby="sheet-title">
+    <button class="sheet__close" type="button" id="sheet-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg>
+    </button>
+    <img class="sheet__img" id="sheet-photo" alt="" width="960" height="640">
+    <div class="sheet__body">
+      <p class="eyebrow" id="sheet-eyebrow"></p>
+      <h2 class="sheet__title" id="sheet-title"></h2>
+      <div class="sheet__text" id="sheet-text"></div>
+      <h3 class="sheet__sub">What's included</h3>
+      <ul class="ticks" id="sheet-list"></ul>
+      <dl class="specs" id="sheet-facts"></dl>
+      <a class="btn btn--yellow" href="book" id="sheet-cta">Book this</a>
+    </div>
+  </dialog>
+</body>
+</html>

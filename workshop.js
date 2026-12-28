@@ -40,7 +40,7 @@ if (trackForm) {
       }
       return li;
     }));
-    const hours = HOURS[new Date().getDay()];
+    const hours = hoursOn(garageNow());
     const dropOff = booking && new Date(`${booking.day}T00:00`).toLocaleDateString('en-GB', { weekday: 'long', month: 'long', day: 'numeric' });
     $('#track-eta').textContent = booking ? `Drop off on ${dropOff} at ${hhmm(booking.slot)}. We'll text you the quote once the free check is done.`
       : stage === 5 ? 'Your car is ready. Collect it any time we are open.'

@@ -194,20 +194,20 @@ if (form) {
   // The next 12 days we are open; today drops off once its last slot has passed
   const openDays = () => {
     const days = [];
-    const d = new Date();
+    const d = garageNow();
     d.setHours(0, 0, 0, 0);
-    const today = new Date().toDateString();
+    const today = garageNow().toDateString();
     while (days.length < 12) {
-      const hours = HOURS[d.getDay()];
+      const hours = hoursOn(d);
       if (hours && !(d.toDateString() === today && nowMinutes() > hours[1] - 120)) days.push(new Date(d));
       d.setDate(d.getDate() + 1);
     }
     return days;
   };
   const slotsFor = (date) => {
-    const [open, close] = HOURS[date.getDay()];
+    const [open, close] = hoursOn(date);
     const rand = seeded(hashString(date.toDateString()));
-    const isToday = date.toDateString() === new Date().toDateString();
+    const isToday = date.toDateString() === garageNow().toDateString();
     // Slots you booked yourself are taken too; cancelling frees them again
     const yours = loadBookings().filter((b) => b.day === dateKey(date)).map((b) => b.slot);
     const list = [];
@@ -248,7 +248,7 @@ if (form) {
   };
   const renderDays = () => {
     const days = openDays();
-    const today = new Date().toDateString();
+    const today = garageNow().toDateString();
     daysEl.replaceChildren(...days.map((date, i) => {
       const b = document.createElement('button');
       b.type = 'button';

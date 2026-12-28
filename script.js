@@ -18,7 +18,6 @@ const seeded = (seed) => {
   return next;
 };
 const hashString = (s) => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) | 0, 7);
-const nowMinutes = (d = new Date()) => d.getHours() * 60 + d.getMinutes();
 const makeRows = (pairs) => pairs.map(([dt, dd]) => {
   const row = document.createElement('div');
   row.append(Object.assign(document.createElement('dt'), { textContent: dt }), Object.assign(document.createElement('dd'), { textContent: dd }));
@@ -68,28 +67,13 @@ document.addEventListener('click', async (e) => {
 });
 
 // ---------- Opening hours: live status everywhere it appears ----------
-// Minutes from midnight; Sunday closed
-const HOURS = { 0: null, 1: [480, 1140], 2: [480, 1140], 3: [480, 1140], 4: [480, 1140], 5: [480, 1140], 6: [540, 900] };
-const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const isOpenNow = (d = new Date()) => {
-  const h = HOURS[d.getDay()];
-  return Boolean(h) && nowMinutes(d) >= h[0] && nowMinutes(d) < h[1];
-};
-const openStatusText = () => {
-  const d = new Date();
-  const today = HOURS[d.getDay()];
-  if (isOpenNow(d)) return `Open now · until ${hhmm(today[1])}`;
-  let ahead = today && nowMinutes(d) < today[0] ? 0 : 1;
-  while (!HOURS[(d.getDay() + ahead) % 7]) ahead += 1;
-  const when = ahead === 0 ? 'today' : ahead === 1 ? 'tomorrow' : DAY_NAMES[(d.getDay() + ahead) % 7];
-  return `Closed · opens ${when} at ${hhmm(HOURS[(d.getDay() + ahead) % 7][0])}`;
-};
+// The hours themselves, and the holidays, are in logic.js
 const updateOpenStatus = () => {
   const text = openStatusText();
   const open = isOpenNow();
   $$('[data-open-text]').forEach((el) => { el.textContent = text; });
   $$('[data-open-dot]').forEach((el) => el.classList.toggle('is-open', open));
-  const today = String(new Date().getDay());
+  const today = String(garageNow().getDay());
   $$('.hours__list li').forEach((li) => li.classList.toggle('is-today', li.dataset.days.split(' ').includes(today)));
 };
 updateOpenStatus();
@@ -139,7 +123,7 @@ const bookUrl = (service) => `book?service=${encodeURIComponent(service)}`;
 // ponytail: localStorage, move to a real backend when bookings must reach the garage
 const KEY = 'tt-bookings';
 // Past bookings drop off: the demo keeps no visit history
-const loadBookings = () => { try { return (JSON.parse(localStorage.getItem(KEY)) || []).filter((b) => b.day >= dateKey(new Date())); } catch (e) { return []; } };
+const loadBookings = () => { try { return (JSON.parse(localStorage.getItem(KEY)) || []).filter((b) => b.day >= dateKey(garageNow())); } catch (e) { return []; } };
 const saveBookings = (list) => { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* storage blocked */ } };
 const SERVICE_NAMES = {
   check: 'Not sure, check it for me', basic: 'Basic service', full: 'Full service', major: 'Major service', brakes: 'Brakes',
@@ -175,9 +159,9 @@ const bayState = (dayKey, bay, open, close, m) => {
 
 // Snapshot of all six bays; when closed, a busy late-morning moment stands in as a sample day
 const boardSnapshot = () => {
-  const d = new Date();
+  const d = garageNow();
   const open = isOpenNow(d);
-  const hours = HOURS[d.getDay()] || HOURS[5];
+  const hours = hoursOn(d) || HOURS[5];
   const m = open ? nowMinutes(d) : hours[0] + 190;
   const dayKey = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
   const bays = Array.from({ length: 6 }, (_, i) => bayState(dayKey, i + 1, hours[0], hours[1], m));

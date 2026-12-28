@@ -7,7 +7,7 @@ import vm from 'node:vm';
 // The garage's files are plain browser scripts, so they run here the same way: one after another, sharing a scope
 const context = vm.createContext({});
 for (const file of ['logic.js', 'cars.js']) vm.runInContext(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'), context);
-const { hhmm, sizedPrice, checkCar, bookingCalendar } = vm.runInContext('({ hhmm, sizedPrice, checkCar, bookingCalendar })', context);
+const { hhmm, sizedPrice, checkCar, bookingCalendar, garageNow, hoursOn, openStatusText } = vm.runInContext('({ hhmm, sizedPrice, checkCar, bookingCalendar, garageNow, hoursOn, openStatusText })', context);
 
 test('prices scale with the size of the car', () => {
   assert.equal(sizedPrice(149, 'small'), 149);
@@ -18,6 +18,21 @@ test('prices scale with the size of the car', () => {
 test('times read as a clock', () => {
   assert.equal(hhmm(570), '09:30');
   assert.equal(hhmm(1140), '19:00');
+});
+
+test('the clock on the wall is UK time, in winter and in summer', () => {
+  assert.equal(garageNow(new Date('2026-12-28T17:30:00Z')).getHours(), 17);
+  assert.equal(garageNow(new Date('2026-07-01T17:30:00Z')).getHours(), 18);
+  assert.equal(garageNow(new Date('2026-06-30T23:30:00Z')).getDate(), 1); // already tomorrow in the UK
+});
+
+test('the garage says when it opens next, and skips Sundays and holidays', () => {
+  assert.equal(openStatusText(new Date(2026, 11, 28, 10)), 'Open now · until 19:00'); // a Monday
+  assert.equal(openStatusText(new Date(2026, 11, 28, 7)), 'Closed · opens today at 08:00');
+  assert.equal(openStatusText(new Date(2026, 11, 28, 19)), 'Closed · opens tomorrow at 08:00');
+  assert.equal(openStatusText(new Date(2026, 11, 24, 20)), 'Closed · opens Monday at 08:00'); // 25 and 26 are holidays, 27 is a Sunday
+  assert.equal(openStatusText(new Date(2026, 11, 31, 20)), 'Closed · opens Saturday at 09:00');
+  assert.equal(hoursOn(new Date(2027, 0, 1)), null);
 });
 
 test('a typed car finds its size, however it is spelled', () => {

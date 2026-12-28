@@ -3,6 +3,37 @@ const pad2 = (n) => String(n).padStart(2, '0');
 const hhmm = (minutes) => `${pad2(Math.floor(minutes / 60))}:${pad2(minutes % 60)}`;
 const dateKey = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 
+// ---------- The garage's clock and opening hours ----------
+// UK time, wherever the visitor is: a Date whose hours and day read like the clock on the garage wall
+const garageNow = (d = new Date()) => {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/London', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23',
+  }).formatToParts(d);
+  const p = Object.fromEntries(parts.map(({ type, value }) => [type, Number(value)]));
+  return new Date(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+};
+const nowMinutes = (d = garageNow()) => d.getHours() * 60 + d.getMinutes();
+// Minutes from midnight; Sunday closed
+const HOURS = { 0: null, 1: [480, 1140], 2: [480, 1140], 3: [480, 1140], 4: [480, 1140], 5: [480, 1140], 6: [540, 900] };
+const HOLIDAYS = ['12-25', '12-26', '01-01'];
+const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+// [open, close] on a date, or null when the garage is closed all day
+const hoursOn = (d) => (HOLIDAYS.includes(dateKey(d).slice(5)) ? null : HOURS[d.getDay()]);
+const isOpenNow = (d = garageNow()) => {
+  const h = hoursOn(d);
+  return Boolean(h) && nowMinutes(d) >= h[0] && nowMinutes(d) < h[1];
+};
+const openStatusText = (d = garageNow()) => {
+  const today = hoursOn(d);
+  if (isOpenNow(d)) return `Open now · until ${hhmm(today[1])}`;
+  const dayAfter = (n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  let ahead = today && nowMinutes(d) < today[0] ? 0 : 1;
+  while (!hoursOn(dayAfter(ahead))) ahead += 1;
+  const next = dayAfter(ahead);
+  const when = ahead === 0 ? 'today' : ahead === 1 ? 'tomorrow' : DAY_NAMES[next.getDay()];
+  return `Closed · opens ${when} at ${hhmm(hoursOn(next)[0])}`;
+};
+
 // Bigger cars cost more; prices end in 9 like the printed ones
 const SIZE_FACTOR = { small: 1, family: 1.15, large: 1.35 };
 const sizedPrice = (base, size) => (size === 'small' ? base : Math.round((base * SIZE_FACTOR[size]) / 5) * 5 - 1);

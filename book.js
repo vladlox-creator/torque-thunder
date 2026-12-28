@@ -7,7 +7,6 @@ if (form) {
   const PRICE_UNITS = { brakes: ' per axle', tyres: ' per tyre' };
   const daysEl = $('#days');
   const slotsEl = $('#slots');
-  const picked = { day: null, slot: null };
 
   // A service chosen on another page arrives as ?service=major
   const params = new URLSearchParams(location.search);
@@ -214,72 +213,79 @@ if (form) {
     for (let m = open + 30; m <= close - 90; m += 60) list.push({ m, taken: rand() < 0.38 || (isToday && m <= nowMinutes() + 30) || yours.includes(m) });
     return list;
   };
-  const choose = (container, button) => {
-    $$('[role="radio"]', container).forEach((b) => {
-      const on = b === button;
-      b.setAttribute('aria-checked', String(on));
-      b.tabIndex = on ? 0 : -1;
-    });
-  };
-  const renderSlots = () => {
-    picked.slot = null;
-    slotsEl.replaceChildren(...slotsFor(picked.day).map(({ m, taken }) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'slot';
-      b.setAttribute('role', 'radio');
-      b.setAttribute('aria-checked', 'false');
-      b.tabIndex = -1;
-      b.textContent = hhmm(m);
-      b.disabled = taken;
-      if (taken) b.setAttribute('aria-label', `${hhmm(m)}, taken`);
-      b.addEventListener('click', () => {
-        picked.slot = m;
-        choose(slotsEl, b);
-        $('#f-slot-error').textContent = '';
-        updateSummary();
+  // The day and time buttons, used by the form and by "Change time" on a booking.
+  // picked holds the choice; onChange runs after every change to it.
+  const makePicker = (daysEl, slotsEl, errorEl, onChange) => {
+    const picked = { day: null, slot: null };
+    const choose = (container, button) => {
+      $$('[role="radio"]', container).forEach((b) => {
+        const on = b === button;
+        b.setAttribute('aria-checked', String(on));
+        b.tabIndex = on ? 0 : -1;
       });
-      return b;
+    };
+    const renderSlots = () => {
+      picked.slot = null;
+      slotsEl.replaceChildren(...slotsFor(picked.day).map(({ m, taken }) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'slot';
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', 'false');
+        b.tabIndex = -1;
+        b.textContent = hhmm(m);
+        b.disabled = taken;
+        if (taken) b.setAttribute('aria-label', `${hhmm(m)}, taken`);
+        b.addEventListener('click', () => {
+          picked.slot = m;
+          choose(slotsEl, b);
+          errorEl.textContent = '';
+          onChange();
+        });
+        return b;
+      }));
+      const first = $('.slot:not(:disabled)', slotsEl);
+      if (first) first.tabIndex = 0;
+      errorEl.textContent = first ? '' : 'No times left on this day. Please pick another.';
+      onChange();
+    };
+    const renderDays = () => {
+      const days = openDays();
+      const today = garageNow().toDateString();
+      daysEl.replaceChildren(...days.map((date, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'day';
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', String(i === 0));
+        b.tabIndex = i === 0 ? 0 : -1;
+        b.innerHTML = `<small>${date.toDateString() === today ? 'Today' : date.toLocaleDateString('en-GB', { weekday: 'short' })}</small><strong>${date.getDate()}</strong>`;
+        b.setAttribute('aria-label', date.toLocaleDateString('en-GB', { weekday: 'long', month: 'long', day: 'numeric' }));
+        b.addEventListener('click', () => {
+          picked.day = date;
+          choose(daysEl, b);
+          renderSlots();
+        });
+        return b;
+      }));
+      picked.day = days[0];
+      renderSlots();
+    };
+    // Arrow keys move between options in the day and time pickers
+    [daysEl, slotsEl].forEach((group) => group.addEventListener('keydown', (e) => {
+      const dir = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[e.key];
+      if (!dir) return;
+      const options = $$('[role="radio"]:not(:disabled)', group);
+      const i = options.indexOf(document.activeElement);
+      if (i === -1) return;
+      e.preventDefault();
+      const next = options[(i + dir + options.length) % options.length];
+      next.focus();
+      next.click();
     }));
-    const first = $('.slot:not(:disabled)', slotsEl);
-    if (first) first.tabIndex = 0;
-    $('#f-slot-error').textContent = first ? '' : 'No times left on this day. Please pick another.';
-    updateSummary();
+    return { picked, renderDays, renderSlots };
   };
-  const renderDays = () => {
-    const days = openDays();
-    const today = garageNow().toDateString();
-    daysEl.replaceChildren(...days.map((date, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'day';
-      b.setAttribute('role', 'radio');
-      b.setAttribute('aria-checked', String(i === 0));
-      b.tabIndex = i === 0 ? 0 : -1;
-      b.innerHTML = `<small>${date.toDateString() === today ? 'Today' : date.toLocaleDateString('en-GB', { weekday: 'short' })}</small><strong>${date.getDate()}</strong>`;
-      b.setAttribute('aria-label', date.toLocaleDateString('en-GB', { weekday: 'long', month: 'long', day: 'numeric' }));
-      b.addEventListener('click', () => {
-        picked.day = date;
-        choose(daysEl, b);
-        renderSlots();
-      });
-      return b;
-    }));
-    picked.day = days[0];
-    renderSlots();
-  };
-  // Arrow keys move between options in the day and time pickers
-  [daysEl, slotsEl].forEach((group) => group.addEventListener('keydown', (e) => {
-    const dir = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[e.key];
-    if (!dir) return;
-    const options = $$('[role="radio"]:not(:disabled)', group);
-    const i = options.indexOf(document.activeElement);
-    if (i === -1) return;
-    e.preventDefault();
-    const next = options[(i + dir + options.length) % options.length];
-    next.focus();
-    next.click();
-  }));
+  const { picked, renderDays, renderSlots } = makePicker(daysEl, slotsEl, $('#f-slot-error'), () => updateSummary());
 
   const ERRORS = { name: 'f-name-error', contact: 'f-contact-error', phone: 'f-phone-error', car: 'f-car-error' };
   const setError = (input, message) => {
@@ -382,14 +388,68 @@ if (form) {
       const li = document.createElement('li');
       li.className = 'booking';
       const when = new Date(`${b.day}T00:00`).toLocaleDateString('en-GB', { weekday: 'long', month: 'long', day: 'numeric' });
-      li.innerHTML = '<div><p class="booking__ref"></p><p class="booking__what"></p><p class="booking__when"></p></div><button class="btn btn--line" type="button">Cancel booking</button>';
+      li.innerHTML = '<div><p class="booking__ref"></p><p class="booking__what"></p><p class="booking__when"></p></div><div class="booking__actions"><button class="btn btn--line" type="button" data-do="move">Change time</button><button class="btn btn--line" type="button" data-do="cancel">Cancel booking</button></div>';
       $('.booking__ref', li).textContent = b.ref;
       $('.booking__what', li).textContent = `${b.car} · ${SERVICE_NAMES[b.service]}`;
       $('.booking__when', li).textContent = `${when}, drop off at ${hhmm(b.slot)}`;
-      $('button', li).addEventListener('click', () => openCancel(b, when));
+      $('[data-do="move"]', li).addEventListener('click', () => openMove(b, when));
+      $('[data-do="cancel"]', li).addEventListener('click', () => openCancel(b, when));
+      $$('button', li).forEach((button) => button.setAttribute('aria-label', `${button.textContent}, ${b.ref}`));
       return li;
     }));
   };
+
+  const setCalendar = (link, b) => {
+    URL.revokeObjectURL(link.href);
+    link.href = URL.createObjectURL(new Blob([bookingCalendar(b)], { type: 'text/calendar' }));
+  };
+
+  // Change time dialog: the same picker as the form. The job number and everything else stay as they were.
+  const moveDialog = $('#move-dialog');
+  const moveForm = $('#move-form');
+  const moveError = $('#move-error');
+  const mover = makePicker($('#move-days'), $('#move-slots'), moveError, () => {});
+  let moving = null;
+  const openMove = (b, when) => {
+    moving = b;
+    $('#move-title').textContent = `Change ${b.ref}`;
+    $('#move-what').textContent = `Now: ${when}, drop off at ${hhmm(b.slot)}.`;
+    mover.renderDays();
+    moveForm.hidden = false;
+    $('#move-done').hidden = true;
+    moveDialog.showModal();
+  };
+  moveForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const { day, slot } = mover.picked;
+    if (!slot) {
+      moveError.textContent = 'Pick a new drop-off time.';
+      focusFirst($('.slot:not(:disabled)', moveForm) || $('.day', moveForm));
+      return;
+    }
+    const moved = { ...moving, day: dateKey(day), slot };
+    // Cancelled in another tab meanwhile: there is nothing left to move
+    if (!loadBookings().some((b) => b.ref === moved.ref)) {
+      moveError.textContent = 'This booking was cancelled. Please make a new one.';
+      return;
+    }
+    saveBookings(loadBookings().map((b) => (b.ref === moved.ref ? moved : b)));
+    renderBookings();
+    renderSlots(); // the old time is free again, the new one is taken
+    const when = `${day.toLocaleDateString('en-GB', { weekday: 'long', month: 'long', day: 'numeric' })}, drop off at ${hhmm(slot)}`;
+    $('#move-result').textContent = `${moved.ref} is now on ${when}. Your job number stays the same.`;
+    setCalendar($('#move-calendar'), moved);
+    if (!$('#success').hidden && $('#success-ref').textContent === moved.ref) {
+      $('#success-text').textContent = `Your ${moved.car} is now booked in for ${when}.`;
+      setCalendar($('#add-calendar'), moved);
+    }
+    moveForm.hidden = true;
+    $('#move-done').hidden = false;
+    $('#move-done').focus();
+  });
+  $('#move-keep').addEventListener('click', () => moveDialog.close());
+  $('#move-close').addEventListener('click', () => moveDialog.close());
+  moveDialog.addEventListener('click', (e) => { if (e.target === moveDialog) moveDialog.close(); });
 
   // Cancel dialog: ask why, remove the booking, then say thanks
   const cancelDialog = $('#cancel-dialog');
@@ -438,11 +498,9 @@ if (form) {
     $('#success-text').textContent = `Thanks, ${first}. Your ${carLabel()} is booked in for ${day}. ${collect} This is a demo, so the booking is saved in this browser only: no garage receives it and nothing is sent to ${form.elements.contact.value.trim()} or ${form.elements.phone.value.trim()}.`;
     $('#success-ref').textContent = ref;
     $('a', success).href = `workshop?job=${ref}#tracker`;
-    URL.revokeObjectURL($('#add-calendar').href);
-    $('#add-calendar').href = URL.createObjectURL(new Blob([bookingCalendar({ ref, car: carLabel(), day: dateKey(picked.day), slot: picked.slot })], { type: 'text/calendar' }));
-    saveBookings([...loadBookings(), {
-      ref, service: serviceSelect.value, car: carLabel(), slot: picked.slot, day: dateKey(picked.day),
-    }]);
+    const booking = { ref, service: serviceSelect.value, car: carLabel(), slot: picked.slot, day: dateKey(picked.day) };
+    setCalendar($('#add-calendar'), booking);
+    saveBookings([...loadBookings(), booking]);
     renderBookings();
     form.hidden = true;
     success.hidden = false;

@@ -661,6 +661,7 @@ img { max-width: 100%; }
 .booking__ref { font: 700 1.25rem/1 var(--cond); letter-spacing: 0.1em; }
 .booking__what { margin-top: 6px; font-weight: 600; }
 .booking__when { color: var(--ink-2); }
+.booking__actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* Visit card on the booking page */
 .visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px; align-items: start; }
@@ -704,7 +705,7 @@ img { max-width: 100%; }
 body:has(.sheet[open]) { overflow: hidden; }
 .sheet--small { width: min(560px, calc(100% - 32px)); }
 .sheet--small .sheet__title { font-size: clamp(2rem, 5vw, 2.75rem); }
-.sheet--small #cancel-what, .car-what { color: var(--ink-2); }
+.sheet--small #cancel-what, #move-what, .car-what { color: var(--ink-2); }
 .car-what strong { color: var(--ink); }
 .body-types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .body-types .body-type { position: relative; display: grid; gap: 4px; padding: 14px 16px; font-weight: 400; cursor: pointer; border: 1.5px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--bg-2); transition: border-color 0.2s ease, background-color 0.2s ease; }

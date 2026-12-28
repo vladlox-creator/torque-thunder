@@ -288,6 +288,37 @@
       </form>
     </dialog>
 
+    <!-- Change a booking: a new day and time, everything else stays -->
+    <dialog class="sheet sheet--small" id="move-dialog" aria-labelledby="move-title">
+      <form class="sheet__body" id="move-form" novalidate>
+        <p class="eyebrow">Change time</p>
+        <h2 class="sheet__title" id="move-title" tabindex="-1" autofocus>Change TT-0000</h2>
+        <p id="move-what"></p>
+        <fieldset class="field">
+          <legend>New day</legend>
+          <div class="days" id="move-days" role="radiogroup" aria-label="New day"></div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>New drop-off time</legend>
+          <div class="slots" id="move-slots" role="radiogroup" aria-label="New drop-off time"></div>
+          <p class="field__error" id="move-error" role="alert"></p>
+        </fieldset>
+        <div class="hero__actions">
+          <button class="btn btn--yellow" type="submit">Save new time</button>
+          <button class="btn btn--line" type="button" id="move-keep">Keep the old time</button>
+        </div>
+      </form>
+      <div class="sheet__body" id="move-done" hidden tabindex="-1">
+        <p class="eyebrow">Changed</p>
+        <h2 class="sheet__title">See you then.</h2>
+        <p id="move-result"></p>
+        <div class="hero__actions">
+          <a class="btn btn--yellow" href="#" id="move-calendar" download="torque-thunder-booking.ics">Add to calendar</a>
+          <button class="btn btn--line" type="button" id="move-close">Close</button>
+        </div>
+      </div>
+    </dialog>
+
     <!-- Cancel a booking: ask why, then thank them -->
     <dialog class="sheet sheet--small" id="cancel-dialog" aria-labelledby="cancel-title">
       <form class="sheet__body" id="cancel-form" novalidate>

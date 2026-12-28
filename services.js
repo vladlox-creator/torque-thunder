@@ -314,3 +314,25 @@ if (quizEl) {
   document.activeElement?.blur();
 }
 
+// ---------- MOT: the first day to renew without losing time (motRenewal is in logic.js) ----------
+const motDate = $('#mot-date');
+if (motDate) {
+  const longDate = (key) => new Date(`${key}T00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const START = [$('#mot-when').textContent, $('#mot-text').textContent];
+  const showRenewal = () => {
+    const runsOut = motDate.value;
+    let text = START;
+    // A date input is empty until the date is complete, and half-typed years like 0002 are ignored
+    if (runsOut >= '2000') {
+      const { from, state } = motRenewal(runsOut);
+      text = {
+        expired: ['It has run out', "You can't drive the car now, except to a booked MOT or to a repair. Book the test first, or tick \"collect my car\" and we'll fetch it."],
+        now: ['Renew it now', `Any day up to ${longDate(runsOut)} is fine, and next year's date won't get earlier.`],
+        later: [`From ${longDate(from)}`, `Test it between then and ${longDate(runsOut)}, and next year's date won't get earlier. You can go sooner, but the new year then starts on the test day.`],
+      }[state];
+    }
+    [$('#mot-when').textContent, $('#mot-text').textContent] = text;
+  };
+  motDate.addEventListener('input', showRenewal);
+  showRenewal(); // the browser may restore a date on reload
+}

@@ -7,7 +7,7 @@ import vm from 'node:vm';
 // The garage's files are plain browser scripts, so they run here the same way: one after another, sharing a scope
 const context = vm.createContext({});
 for (const file of ['logic.js', 'cars.js']) vm.runInContext(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'), context);
-const { hhmm, sizedPrice, checkCar, bookingCalendar, garageNow, hoursOn, openStatusText } = vm.runInContext('({ hhmm, sizedPrice, checkCar, bookingCalendar, garageNow, hoursOn, openStatusText })', context);
+const { hhmm, sizedPrice, checkCar, bookingCalendar, garageNow, hoursOn, openStatusText, motRenewal } = vm.runInContext('({ hhmm, sizedPrice, checkCar, bookingCalendar, garageNow, hoursOn, openStatusText, motRenewal })', context);
 
 test('prices scale with the size of the car', () => {
   assert.equal(sizedPrice(149, 'small'), 149);
@@ -33,6 +33,17 @@ test('the garage says when it opens next, and skips Sundays and holidays', () =>
   assert.equal(openStatusText(new Date(2026, 11, 24, 20)), 'Closed · opens Monday at 08:00'); // 25 and 26 are holidays, 27 is a Sunday
   assert.equal(openStatusText(new Date(2026, 11, 31, 20)), 'Closed · opens Saturday at 09:00');
   assert.equal(hoursOn(new Date(2027, 0, 1)), null);
+});
+
+test('an MOT can be renewed a month minus a day early', () => {
+  const today = new Date(2027, 3, 20);
+  assert.equal(motRenewal('2027-05-15', today).from, '2027-04-16'); // the example on gov.uk
+  assert.equal(motRenewal('2027-01-10', today).from, '2026-12-11'); // over the new year
+  assert.equal(motRenewal('2027-03-31', today).from, '2027-03-01'); // February has no 31st
+  assert.equal(motRenewal('2027-05-15', today).state, 'now');
+  assert.equal(motRenewal('2027-04-20', today).state, 'now'); // the last day still counts
+  assert.equal(motRenewal('2027-04-19', today).state, 'expired');
+  assert.equal(motRenewal('2027-09-01', today).state, 'later');
 });
 
 test('a typed car finds its size, however it is spelled', () => {

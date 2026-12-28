@@ -67,7 +67,7 @@
         <h1 class="title" id="page-title">Everything your car needs. <span>Under one roof.</span></h1>
         <p class="lead">Petrol, diesel, hybrid and vans up to 3.5 tonnes. Genuine or quality-matched parts, your choice, and the old parts handed back so you can see what we replaced.</p>
         <ul class="page-head__chips">
-          <li><strong>6</strong> services</li>
+          <li><strong>7</strong> services</li>
           <li><strong>Same day</strong> for most jobs</li>
           <li><strong>12 months</strong> warranty</li>
         </ul>
@@ -155,6 +155,34 @@
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- MOT: price, rules and when to renew -->
+    <section class="section" id="mot" aria-labelledby="mot-title">
+      <div class="wrap estimator estimator--side">
+        <div class="head">
+          <p class="eyebrow">MOT test</p>
+          <h2 class="title" id="mot-title">£54.85. <span>Any car, any size.</span></h2>
+          <p class="lead">The yearly safety test every car over three years old needs. It takes about an hour, and you can wait with a coffee.</p>
+          <ul class="ticks">
+            <li>Cars, motor caravans and vans up to 3,000 kg</li>
+            <li>If it fails, we text you what is wrong and a fixed price to repair it</li>
+            <li>You choose who does the repair. Leave the car with us and the retest is free within 10 working days</li>
+          </ul>
+        </div>
+        <form class="estimator__form" id="mot-form" novalidate>
+          <div class="field">
+            <label for="mot-date">When does your MOT run out?</label>
+            <input id="mot-date" type="date" aria-describedby="mot-help">
+            <p class="mot-help" id="mot-help">It's on your certificate, or <a href="https://www.gov.uk/check-mot-status">check it on GOV.UK</a> with your number plate.</p>
+          </div>
+          <output class="estimator__result" for="mot-date" aria-live="polite">
+            <span class="estimator__price" id="mot-when">Renew up to a month early</span>
+            <span class="estimator__meta" id="mot-text">Enter the date to see the first day you can renew without losing any time.</span>
+            <a class="btn btn--yellow" href="book?service=mot">Book an MOT</a>
+          </output>
+        </form>
       </div>
     </section>
 

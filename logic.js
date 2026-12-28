@@ -34,6 +34,16 @@ const openStatusText = (d = garageNow()) => {
   return `Closed · opens ${when} at ${hhmm(hoursOn(next)[0])}`;
 };
 
+// The first day an MOT can be renewed and keep its date next year: a month minus a day before it runs out (gov.uk/getting-an-mot).
+// runsOut is yyyy-mm-dd, from a date input.
+const motRenewal = (runsOut, today = garageNow()) => {
+  const [y, m, d] = runsOut.split('-').map(Number);
+  const lastDayOfMonthBefore = new Date(y, m - 1, 0).getDate();
+  const from = new Date(y, m - 2, Math.min(d, lastDayOfMonthBefore) + 1);
+  const state = runsOut < dateKey(today) ? 'expired' : dateKey(from) <= dateKey(today) ? 'now' : 'later';
+  return { from: dateKey(from), state };
+};
+
 // Bigger cars cost more; prices end in 9 like the printed ones
 const SIZE_FACTOR = { small: 1, family: 1.15, large: 1.35 };
 const sizedPrice = (base, size) => (size === 'small' ? base : Math.round((base * SIZE_FACTOR[size]) / 5) * 5 - 1);

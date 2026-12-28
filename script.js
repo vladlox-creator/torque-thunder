@@ -126,14 +126,14 @@ const KEY = 'tt-bookings';
 const loadBookings = () => { try { return (JSON.parse(localStorage.getItem(KEY)) || []).filter((b) => b.day >= dateKey(garageNow())); } catch (e) { return []; } };
 const saveBookings = (list) => { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* storage blocked */ } };
 const SERVICE_NAMES = {
-  check: 'Not sure, check it for me', basic: 'Basic service', full: 'Full service', major: 'Major service', brakes: 'Brakes',
+  check: 'Not sure, check it for me', mot: 'MOT test', basic: 'Basic service', full: 'Full service', major: 'Major service', brakes: 'Brakes',
   tyres: 'Tyres and wheels', diagnostics: 'Diagnostics', suspension: 'Suspension and steering', bodywork: 'Bodywork estimate',
 };
 
 // ---------- Live workshop board: each bay runs a seeded sequence of jobs through the day ----------
 const JOBS = [
   ['Ford Focus', 'Front pads and discs'], ['Toyota Corolla', 'Full service'], ['VW Transporter', 'Clutch replacement'],
-  ['Honda Civic', 'Engine light diagnostics'], ['Nissan Qashqai', 'Four new tyres'], ['Vauxhall Astra', 'Annual inspection'],
+  ['Honda Civic', 'Engine light diagnostics'], ['Nissan Qashqai', 'Four new tyres'], ['Vauxhall Astra', 'MOT test'],
   ['BMW 3 Series', 'Front suspension arm'], ['Skoda Octavia', 'Major service'], ['Ford Transit', 'Exhaust repair'],
   ['Kia Sportage', 'Battery and alternator'], ['Peugeot 208', 'Basic service'], ['Hyundai i30', 'Air-con regas'],
   ['Renault Clio', 'Rear brake shoes'], ['Mazda CX-5', 'Wheel alignment'], ['Fiat 500', 'Timing belt'],

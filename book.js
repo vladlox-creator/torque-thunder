@@ -3,7 +3,7 @@
 const form = $('#book-form');
 if (form) {
   const serviceSelect = $('#f-service');
-  const SERVICE_PRICES = { check: 'Free check', basic: 149, full: 249, major: 399, brakes: 120, tyres: 65, diagnostics: '£60, refunded if we fix it', suspension: 90, bodywork: 'Free estimate' };
+  const SERVICE_PRICES = { check: 'Free check', mot: '£54.85, the same for every car', basic: 149, full: 249, major: 399, brakes: 120, tyres: 65, diagnostics: '£60, refunded if we fix it', suspension: 90, bodywork: 'Free estimate' };
   const PRICE_UNITS = { brakes: ' per axle', tyres: ' per tyre' };
   const daysEl = $('#days');
   const slotsEl = $('#slots');
@@ -357,7 +357,9 @@ if (form) {
     }));
     const price = $('#sum-price').textContent;
     const start = typeof SERVICE_PRICES[serviceSelect.value] === 'number' ? ` That's the starting price for a ${SIZE_LABELS[carSize] ? SIZE_LABELS[carSize].toLowerCase() : 'car'}.` : '';
-    $('#review-price').textContent = `${price}.${start} The final price depends on what the free check finds and the parts you choose, and you get a fixed quote by text before any work starts.`;
+    $('#review-price').textContent = serviceSelect.value === 'mot'
+      ? `${price}. If it fails, we text you what is wrong and a fixed price to repair it. You decide who does the work.`
+      : `${price}.${start} The final price depends on what the free check finds and the parts you choose, and you get a fixed quote by text before any work starts.`;
   };
   const showStep = (n, focus = true) => {
     step = n;

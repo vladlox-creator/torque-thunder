@@ -12,8 +12,8 @@ if (form) {
   // A service chosen on another page arrives as ?service=major
   const params = new URLSearchParams(location.search);
   if (SERVICE_NAMES[params.get('service')]) serviceSelect.value = params.get('service');
-  // The symptom checker hands its answers over, so they don't have to go in the address
-  if (params.get('from') === 'checker') {
+  // The symptom checker and the price estimator hand their answers over, so they don't have to go in the address
+  if (['checker', 'estimator'].includes(params.get('from'))) {
     try { $('#f-notes').value = (sessionStorage.getItem('tt-notes') || '').slice(0, 500); } catch (e) { /* storage blocked */ }
   }
   if (params.get('collect') === '1') $('#f-collect').checked = true;

@@ -36,7 +36,7 @@ if (estimator) {
     { id: 'discs', name: 'Brake pads and discs (per axle)', base: 240, time: '1.5 hours per axle', book: 'brakes', qty: ['Axles', [1, 2]], covers: 'New pads and discs, fluid tested, road test.' },
     { id: 'tyre', name: 'Tyre fitted and balanced', base: 65, time: '20 minutes per tyre', book: 'tyres', qty: ['Tyres', [1, 2, 3, 4]], covers: 'Fitting, balancing, new valve, old tyre recycled.' },
     { id: 'align', name: 'Four-wheel alignment', base: 79, time: '45 minutes', book: 'tyres', covers: 'All four wheels set to the manufacturer\'s figures.' },
-    { id: 'battery', name: 'Battery fitted', base: 135, time: '30 minutes', book: 'diagnostics', covers: 'Battery tested first; new battery fitted and charging checked.' },
+    { id: 'battery', name: 'Battery fitted', base: 135, time: '30 minutes', book: 'check', covers: 'Battery tested first; new battery fitted and charging checked.' },
     { id: 'aircon', name: 'Air-con regas', base: 89, time: '45 minutes', book: 'check', covers: 'System tested, refilled and checked for leaks.' },
     { id: 'clutch', name: 'Clutch replacement', base: 690, time: '1 day', book: 'check', covers: 'Clutch kit replaced and adjusted, road test.' },
     { id: 'body', name: 'Bodywork or paint', base: null, time: '1–3 days', book: 'bodywork', covers: 'Dents, scratches, bumpers and panels, colour-matched.' },
@@ -60,9 +60,15 @@ if (estimator) {
     $('#est-meta').textContent = e.base === null ? `Usually ${e.time} · we quote from a photo or a visit` : `About ${e.time}${n > 1 ? ` · ${n} × £${sizedPrice(e.base, size)}` : ''}`;
     $('#est-covers').textContent = e.covers;
     $('#est-factors').textContent = FACTORS;
-    $('#est-book').href = bookUrl(e.book);
+    $('#est-book').href = `${bookUrl(e.book)}&from=estimator`;
     $('#est-book').textContent = e.base === null ? 'Ask for a free estimate' : 'Book this';
   };
+  // The booking form's service list is shorter than this one, so the exact job goes along as a note
+  $('#est-book').addEventListener('click', () => {
+    const e = EST.find((x) => x.id === job.value);
+    const notes = `From the price estimator: ${e.name}${e.qty ? `, ${qty.value} ${(qty.value === '1' ? e.qty[0].slice(0, -1) : e.qty[0]).toLowerCase()}` : ''}. ${$('#est-price').textContent}.`;
+    try { sessionStorage.setItem('tt-notes', notes); } catch (err) { /* storage blocked: the note just doesn't carry over */ }
+  });
   estimator.addEventListener('change', update);
   estimator.addEventListener('submit', (e) => e.preventDefault());
   update();

@@ -49,7 +49,8 @@ test('cars that can not be priced say why', () => {
 });
 
 test('the calendar file has the right time and safe text', () => {
-  const ics = bookingCalendar({ ref: 'TT-1234', car: 'Ford Focus, blue', day: '2026-11-09', slot: 570 });
+  const ics = bookingCalendar({ ref: 'TT-1234', car: 'Ford Focus, blue', day: '2026-11-09', slot: 570 }, new Date('2026-11-01T08:05:09.123Z'));
+  assert.match(ics, /DTSTAMP:20261101T080509Z\r\n/); // when the file was made, always in UTC
   assert.match(ics, /DTSTART:20261109T093000\r\n/);
   assert.match(ics, /DTEND:20261109T100000\r\n/);
   assert.match(ics, /Ford Focus\\, blue/);

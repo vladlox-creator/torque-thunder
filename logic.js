@@ -40,10 +40,10 @@ const sizedPrice = (base, size) => (size === 'small' ? base : Math.round((base *
 
 // A calendar file for a booking. day is yyyy-mm-dd, slot is minutes from midnight, and the drop-off is blocked out for half an hour.
 const icsEscape = (text) => text.replace(/[\\,;]/g, (c) => `\\${c}`);
-const bookingCalendar = ({ ref, car, day, slot }) => {
+const bookingCalendar = ({ ref, car, day, slot }, now = new Date()) => {
   const stamp = (minutes) => `${day.replaceAll('-', '')}T${hhmm(minutes).replace(':', '')}00`;
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Torque and Thunder//Demo//EN', 'BEGIN:VEVENT',
-    `UID:${ref}@torque-thunder.example`, `DTSTAMP:${stamp(slot)}`, `DTSTART:${stamp(slot)}`, `DTEND:${stamp(slot + 30)}`,
+    `UID:${ref}@torque-thunder.example`, `DTSTAMP:${now.toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART:${stamp(slot)}`, `DTEND:${stamp(slot + 30)}`,
     `SUMMARY:${icsEscape(`Drop off ${car} at Torque & Thunder`)}`, `DESCRIPTION:${icsEscape(`Job number ${ref}. Demo booking.`)}`,
     'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
 };

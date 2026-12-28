@@ -519,8 +519,41 @@ if (form) {
     form.hidden = false;
     showStep(0);
   });
+  // ---------- An unfinished booking survives a refresh or a look at another page, in this tab only ----------
+  const DRAFT = 'tt-draft';
+  const FIELDS = ['car', 'plate', 'service', 'notes', 'name', 'contact', 'phone'];
+  addEventListener('pagehide', () => {
+    const { elements } = form;
+    const draft = { search: location.search, step, customCar, slot: picked.slot, day: dateKey(picked.day), collect: elements.collect.checked, fields: FIELDS.map((n) => elements[n].value) };
+    try {
+      if (form.hidden) sessionStorage.removeItem(DRAFT); // booked, so nothing is unfinished
+      else sessionStorage.setItem(DRAFT, JSON.stringify(draft));
+    } catch (e) { /* storage blocked: the form just starts empty */ }
+  });
+  const restoreDraft = () => {
+    let draft = null;
+    try { draft = JSON.parse(sessionStorage.getItem(DRAFT)); } catch (e) { /* storage blocked */ }
+    if (!draft) return;
+    // Arriving through a new link, what the link chose wins over the draft
+    const samePage = draft.search === location.search;
+    FIELDS.forEach((n, i) => {
+      if (samePage || !((n === 'service' && params.has('service')) || (n === 'notes' && params.has('from')))) form.elements[n].value = draft.fields[i];
+    });
+    if (samePage || !params.has('collect')) form.elements.collect.checked = draft.collect;
+    customCar = draft.customCar;
+    showPhotoField();
+    refreshCar();
+    const day = openDays().findIndex((d) => dateKey(d) === draft.day);
+    if (day !== -1) {
+      daysEl.children[day].click();
+      // The time may have been taken or passed since
+      if (draft.slot) $$('.slot:not(:disabled)', slotsEl).find((b) => b.textContent === hhmm(draft.slot))?.click();
+    }
+    if (samePage && carSize) showStep(Math.min(draft.step, picked.slot ? 4 : 2), false);
+  };
   renderDays();
   renderBookings();
+  restoreDraft();
   refreshCar(); // the browser may restore a typed car on reload
 }
 

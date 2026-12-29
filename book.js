@@ -209,10 +209,14 @@ if (form) {
     const isToday = date.toDateString() === garageNow().toDateString();
     // Slots you booked yourself are taken too; cancelling frees them again
     const yours = loadBookings().filter((b) => b.day === dateKey(date)).map((b) => b.slot);
+    const isPast = dateKey(date) < dateKey(garageNow());
     const list = [];
-    for (let m = open + 30; m <= close - 90; m += 60) list.push({ m, taken: rand() < 0.38 || (isToday && m <= nowMinutes() + 30) || yours.includes(m) });
+    for (let m = open + 30; m <= close - 90; m += 60) list.push({ m, taken: rand() < 0.38 || isPast || (isToday && m <= nowMinutes() + 30) || yours.includes(m) });
     return list;
   };
+  // A time can go while the page is open: it passes, or it's booked in another tab
+  const isGone = ({ day, slot }) => slotsFor(day).find(({ m }) => m === slot).taken;
+  const GONE = 'That time is no longer free. Please pick another.';
   // The day and time buttons, used by the form and by "Change time" on a booking.
   // picked holds the choice; onChange runs after every change to it.
   const makePicker = (daysEl, slotsEl, errorEl, onChange) => {
@@ -316,8 +320,13 @@ if (form) {
     },
     () => true,
     () => {
-      const ok = Boolean(picked.slot);
-      $('#f-slot-error').textContent = ok ? '' : 'Pick a drop-off time.';
+      const error = $('#f-slot-error');
+      const ok = Boolean(picked.slot) && !isGone(picked);
+      if (ok) error.textContent = '';
+      else if (picked.slot) {
+        renderDays();
+        error.textContent = GONE;
+      } else error.textContent ||= 'Pick a drop-off time.';
       if (!ok) focusFirst($('.slot:not(:disabled)', slotsEl) || $('.day', daysEl));
       return ok;
     },
@@ -426,6 +435,12 @@ if (form) {
     const { day, slot } = mover.picked;
     if (!slot) {
       moveError.textContent = 'Pick a new drop-off time.';
+      focusFirst($('.slot:not(:disabled)', moveForm) || $('.day', moveForm));
+      return;
+    }
+    if (isGone(mover.picked)) {
+      mover.renderDays();
+      moveError.textContent = GONE;
       focusFirst($('.slot:not(:disabled)', moveForm) || $('.day', moveForm));
       return;
     }

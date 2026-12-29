@@ -59,6 +59,14 @@ test('a typed car finds its size, however it is spelled', () => {
   assert.equal(checkCar('Land Rover Defender').size, 'large');
 });
 
+test('a model without its make is enough when only one make has it', () => {
+  assert.equal(checkCar('Golf').make, 'Volkswagen');
+  assert.equal(checkCar('focus ST').size, 'family');
+  assert.equal(checkCar('Yaris Cross').size, 'family'); // not the smaller Yaris
+  assert.ok(checkCar('Roadster').error); // Smart, Tesla and others
+  assert.ok(checkCar('my old Golf').error);
+});
+
 test('cars that can not be priced say why', () => {
   assert.ok(checkCar('').error);
   assert.match(checkCar('Ford').error, /Which Ford/);

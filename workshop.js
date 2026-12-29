@@ -7,7 +7,7 @@ if (trackForm) {
   const trackInput = $('#track-input');
   const trackError = $('#track-error');
   const showTrack = (raw) => {
-    const match = raw.trim().toUpperCase().match(/^TT-?(\d{4})$/);
+    const match = raw.trim().toUpperCase().match(/^(?:TT)?[\s-]*(\d{4})$/);
     if (!match) {
       trackError.textContent = 'Job numbers look like TT-1234. You will find yours on your booking confirmation.';
       trackInput.setAttribute('aria-invalid', 'true');

@@ -39,7 +39,8 @@ if (form) {
   // An unknown model gets a note with a button for the pop-up, rather than a window jumping open
   const carUnknown = $('#car-unknown');
   carInput.addEventListener('change', () => {
-    const { error, unknown } = checkCar(carInput.value);
+    const { error, unknown, make } = checkCar(carInput.value);
+    if (make) carInput.value = `${make} ${carInput.value.trim()}`;
     if (error) setError(carInput, error);
     carUnknown.hidden = !(unknown && !described());
   });
@@ -69,12 +70,11 @@ if (form) {
     carDialog.close();
     carUnknown.hidden = true;
     refreshCar();
-    if (step === 0) showStep(1);
+    if (step === 0) goNext();
   });
   carForm.addEventListener('input', () => { carFormError.textContent = ''; });
   $('#car-change').addEventListener('click', () => carDialog.close());
   carDialog.addEventListener('click', (e) => { if (e.target === carDialog) carDialog.close(); });
-  // Closed without describing the car: say how to get back to it
 
   // Suggestions as you type: an exact model first, then popular cars (CAR_POPULAR), then the rest in list order
   const popular = CAR_POPULAR.map(norm);
@@ -370,8 +370,12 @@ if (form) {
       ? `${price}. If it fails, we text you what is wrong and a fixed price to repair it. You decide who does the work.`
       : `${price}.${start} The final price depends on what the free check finds and the parts you choose, and you get a fixed quote by text before any work starts.`;
   };
+  // "Edit" on the review changes one step, and Next then goes straight back to the review
+  let editing = false;
+  const goNext = () => showStep(editing ? steps.length - 1 : step + 1);
   const showStep = (n, focus = true) => {
     step = n;
+    if (n === steps.length - 1) editing = false;
     steps.forEach((s, i) => { s.hidden = i !== n; });
     marks.forEach((li, i) => {
       li.classList.toggle('is-done', i < n);
@@ -388,8 +392,11 @@ if (form) {
     const go = e.target.closest('[data-go]');
     if (!go) return;
     if (go.dataset.go === 'back') showStep(step - 1);
-    else if (go.dataset.go === 'next') { if (CHECKS[step]()) showStep(step + 1); }
-    else showStep(Number(go.dataset.go));
+    else if (go.dataset.go === 'next') { if (CHECKS[step]()) goNext(); }
+    else {
+      editing = true;
+      showStep(Number(go.dataset.go));
+    }
   });
 
   const renderBookings = () => {
@@ -503,7 +510,7 @@ if (form) {
   const success = $('#success');
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (step < steps.length - 1) { if (CHECKS[step]()) showStep(step + 1); return; }
+    if (step < steps.length - 1) { if (CHECKS[step]()) goNext(); return; }
     const bad = CHECKS.findIndex((check) => !check());
     if (bad >= 0) { showStep(bad, false); CHECKS[bad](); return; }
     const taken = new Set(['TT-4821', ...loadBookings().map((b) => b.ref)]);
@@ -532,6 +539,7 @@ if (form) {
     renderDays();
     success.hidden = true;
     form.hidden = false;
+    editing = false;
     showStep(0);
   });
   // ---------- An unfinished booking survives a refresh or a look at another page, in this tab only ----------

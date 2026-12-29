@@ -184,7 +184,7 @@ const CARS = Object.entries(CAR_MODELS).map(([make, groups]) => ({
   keys: [make, ...Object.keys(CAR_ALIASES).filter((a) => CAR_ALIASES[a] === make)].map(norm),
   models: groups.flatMap((list, i) => list.split('|').filter(Boolean).map((m) => ({ name: m, key: norm(m), size: SIZES[i] }))),
 }));
-// { size } for a car we know, { unknown } for a known make with a model we don't have, otherwise { error }
+// { size } for a car we know, with the make if it was left out, { unknown } for a known make with a model we don't have, otherwise { error }
 const checkCar = (raw) => {
   const text = norm(raw);
   if (text.length < 2) return { error: 'Which car is it? Make and model, e.g. Ford Focus.' };
@@ -193,6 +193,13 @@ const checkCar = (raw) => {
     // Longest match wins, so "Range Rover Sport" beats "Range Rover"
     const model = models.filter((m) => has(text, m.key)).sort((a, b) => b.key.length - a.key.length)[0];
     if (model) return { size: model.size };
+  }
+  if (!makes.length) {
+    // "Golf" or "Golf GTI" without the make: fine when only one make has a model with that name
+    const found = CARS.flatMap(({ make, models }) => models.filter((m) => `${text} `.startsWith(`${m.key} `)).map((m) => ({ make, ...m })));
+    const longest = Math.max(...found.map((m) => m.key.length));
+    const [best, other] = found.filter((m) => m.key.length === longest);
+    if (best && !other) return { size: best.size, make: best.make };
   }
   if (!makes.length) return { error: "We couldn't find this make. Start with the make, e.g. Ford Focus." };
   const { make, keys } = makes[0];

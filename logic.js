@@ -1,4 +1,4 @@
-// The garage's rules, with nothing that needs a page, so tools/test_torque.mjs can test them.
+// The garage's rules, with nothing that needs a page, so it can be tested without a browser.
 const pad2 = (n) => String(n).padStart(2, '0');
 const hhmm = (minutes) => `${pad2(Math.floor(minutes / 60))}:${pad2(minutes % 60)}`;
 const dateKey = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;

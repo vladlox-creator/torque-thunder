@@ -7,7 +7,7 @@ import vm from 'node:vm';
 // The garage's files are plain browser scripts, so they run here the same way: one after another, sharing a scope
 const context = vm.createContext({});
 for (const file of ['logic.js', 'cars.js']) vm.runInContext(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'), context);
-const { hhmm, sizedPrice, checkCar, bookingCalendar, garageNow, hoursOn, openStatusText, motRenewal } = vm.runInContext('({ hhmm, sizedPrice, checkCar, bookingCalendar, garageNow, hoursOn, openStatusText, motRenewal })', context);
+const { hhmm, sizedPrice, checkCar, bookingCalendar, garageNow, hoursOn, openStatusText, motRenewal, readyText } = vm.runInContext('({ hhmm, sizedPrice, checkCar, bookingCalendar, garageNow, hoursOn, openStatusText, motRenewal, readyText })', context);
 
 test('prices scale with the size of the car', () => {
   assert.equal(sizedPrice(149, 'small'), 149);
@@ -33,6 +33,13 @@ test('the garage says when it opens next, and skips Sundays and holidays', () =>
   assert.equal(openStatusText(new Date(2026, 11, 24, 20)), 'Closed · opens Monday at 08:00'); // 25 and 26 are holidays, 27 is a Sunday
   assert.equal(openStatusText(new Date(2026, 11, 31, 20)), 'Closed · opens Saturday at 09:00');
   assert.equal(hoursOn(new Date(2027, 0, 1)), null);
+});
+
+test('a repair that does not fit in today is ready on the next open day', () => {
+  assert.equal(readyText(120, new Date(2026, 11, 29, 10)), 'by 12:00 today'); // a Tuesday
+  assert.equal(readyText(120, new Date(2026, 11, 29, 17)), 'tomorrow by 08:30');
+  assert.equal(readyText(120, new Date(2026, 11, 29, 18, 45)), 'tomorrow by 10:00'); // work has stopped for today
+  assert.equal(readyText(120, new Date(2027, 0, 2, 14)), 'Monday by 09:30'); // a Saturday
 });
 
 test('an MOT can be renewed a month minus a day early', () => {

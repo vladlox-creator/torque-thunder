@@ -40,12 +40,11 @@ if (trackForm) {
       }
       return li;
     }));
-    const hours = hoursOn(garageNow());
     const dropOff = booking && new Date(`${booking.day}T00:00`).toLocaleDateString('en-GB', { weekday: 'long', month: 'long', day: 'numeric' });
     $('#track-eta').textContent = booking ? `Drop off on ${dropOff} at ${hhmm(booking.slot)}. ${booking.service === 'mot' ? "We'll text you the result, usually within an hour." : "We'll text you the quote once the free check is done."}`
       : stage === 5 ? 'Your car is ready. Collect it any time we are open.'
       : stage === 2 ? 'We have texted you a quote. Reply YES to the jobs you want.'
-      : isOpenNow() ? `Estimated ready by ${hhmm(Math.min(hours[1] - 30, nowMinutes() + 60 * (5 - stage)))} today. We'll text you the moment it's done.`
+      : isOpenNow() ? `Estimated ready ${readyText(60 * (5 - stage))}. We'll text you the moment it's done.`
       : 'We carry on first thing when we open, and text you before 10:00 with an update.';
     $('#track-result').hidden = false;
   };

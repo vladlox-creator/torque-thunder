@@ -23,15 +23,25 @@ const isOpenNow = (d = garageNow()) => {
   const h = hoursOn(d);
   return Boolean(h) && nowMinutes(d) >= h[0] && nowMinutes(d) < h[1];
 };
+// The first open day from `ahead` days on: when it is, in words, and its opening time
+const nextOpening = (d, ahead) => {
+  const dayAfter = (n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  while (!hoursOn(dayAfter(ahead))) ahead += 1;
+  const next = dayAfter(ahead);
+  return { when: ahead === 0 ? 'today' : ahead === 1 ? 'tomorrow' : DAY_NAMES[next.getDay()], opens: hoursOn(next)[0] };
+};
 const openStatusText = (d = garageNow()) => {
   const today = hoursOn(d);
   if (isOpenNow(d)) return `Open now · until ${hhmm(today[1])}`;
-  const dayAfter = (n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-  let ahead = today && nowMinutes(d) < today[0] ? 0 : 1;
-  while (!hoursOn(dayAfter(ahead))) ahead += 1;
-  const next = dayAfter(ahead);
-  const when = ahead === 0 ? 'today' : ahead === 1 ? 'tomorrow' : DAY_NAMES[next.getDay()];
-  return `Closed · opens ${when} at ${hhmm(hoursOn(next)[0])}`;
+  const { when, opens } = nextOpening(d, today && nowMinutes(d) < today[0] ? 0 : 1);
+  return `Closed · opens ${when} at ${hhmm(opens)}`;
+};
+// When a car is ready, while the garage is open. Work stops half an hour before closing and goes on the next open day.
+const readyText = (minutesLeft, d = garageNow()) => {
+  const left = nowMinutes(d) + minutesLeft - (hoursOn(d)[1] - 30);
+  if (left <= 0) return `by ${hhmm(nowMinutes(d) + minutesLeft)} today`;
+  const { when, opens } = nextOpening(d, 1);
+  return `${when} by ${hhmm(opens + Math.min(left, minutesLeft))}`;
 };
 
 // The first day an MOT can be renewed and keep its date next year: a month minus a day before it runs out (gov.uk/getting-an-mot).

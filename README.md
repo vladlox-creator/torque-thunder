@@ -6,7 +6,7 @@ A car repair garage website with online booking, a symptom checker and a price e
 
 **[Open the live site](https://vladlox-creator.github.io/torque-thunder/)**
 
-[![The home page: "Fixed right. Priced straight." next to a photo of a mechanic at work](docs/home.jpg)](https://vladlox-creator.github.io/torque-thunder/)
+[![The booking page: choosing a day and a drop-off time, with the car, the service and the price so far](docs/booking.jpg)](https://vladlox-creator.github.io/torque-thunder/book)
 
 This is a demo. The garage, its prices and its reviews are made up, and bookings stay in your browser.
 
@@ -31,15 +31,17 @@ Built by Vladislav with AI assistance.
 
 ## Run it
 
-Any small web server works:
+You need Node.js.
 
 ```bash
-python -m http.server 8000
+git clone https://github.com/vladlox-creator/torque-thunder.git
+cd torque-thunder
+npx serve
 ```
 
-Then open <http://localhost:8000/index.html>. Links between pages have no `.html` ending, which GitHub Pages understands but this simple server doesn't. To click through the whole site locally, use `npx serve`.
+Then open the address it prints, usually <http://localhost:3000>.
 
-Tests for the prices, opening hours, MOT dates, car matching and calendar file (needs Node.js):
+Tests for the prices, opening hours, MOT dates, car matching and calendar file:
 
 ```bash
 node --test tests/*.test.mjs
